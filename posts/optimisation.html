@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a solver actually does | Benaissa Dekhici</title>
+<meta name="description" content="Descent directions, the KKT conditions and the interior point method, worked interactively. The mathematics behind IPOPT, CasADi and Pyomo, for engineers who use them.">
+<link rel="canonical" href="https://benmola.github.io/posts/optimisation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a solver actually does">
+<meta property="og:description" content="Descent directions, the KKT conditions and the interior point method, worked interactively. The mathematics behind IPOPT, CasADi and Pyomo, for engineers who use them.">
+<meta property="og:url" content="https://benmola.github.io/posts/optimisation.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>What a solver actually does</h1><p class="lead">Every solver I use rests on the same handful of ideas. Here they are, running in the page rather than described.</p><p class="by">Benaissa Dekhici, December 2026. Ten-minute read.</p></div></header>
+<div class="text">
+<p>Most engineering optimisation is written in a modelling language, handed to a solver, and judged by whether it says <i>optimal solution found</i>. That is usually enough. It stops being enough the moment the solver is slow, declares the problem infeasible, or returns something that is clearly not the best answer.</p>
+<p>Almost everything worth knowing sits in one line:</p>
+<div class="eq-row">minimise f(x)&nbsp;&nbsp; subject to&nbsp;&nbsp; g(x) ≤ 0,&nbsp; h(x) = 0</div>
+<p>What follows is the machinery underneath, each piece computed live.</p>
+</div>
+<figure class="film"><video src="../media/descent.mp4" poster="../media/descent.jpg" muted loop playsinline controls preload="none" aria-label="Three optimisation methods descending Rosenbrock’s valley"></video><figcaption>The same valley, the same line search, three ways of choosing a direction. Newton finishes in 21 steps and BFGS in 34; steepest descent is still going at 4000, because the negative gradient points across the valley rather than along it.</figcaption></figure>
+<section class="demo" aria-labelledby="dh">
+<h2 id="dh">Three mechanisms</h2>
+<div class="tabs" role="tablist" aria-label="Optimisation mechanisms"><button role="tab" id="t-a" aria-controls="p-a">Finding a direction</button><button role="tab" id="t-b" aria-controls="p-b">Meeting a constraint</button><button role="tab" id="t-c" aria-controls="p-c">Staying inside</button></div>
+<div role="tabpanel" id="p-a" aria-labelledby="t-a"><p>Rosenbrock's function is the standard cruelty for unconstrained methods: a narrow curved valley with its minimum at (1, 1). All three methods below share the same line search and the same tolerance, and differ only in how they pick a direction. Click the picture to start somewhere else.</p>
+<div class="figures" id="counts"></div>
+<p class="say">Iterations to reach a gradient below 10<sup>−6</sup>, from <span id="startV"></span>. Steepest descent is capped at 4000.</p>
+<ul class="key"><li><i style="color:var(--model)"></i>Newton</li><li><i style="color:var(--point)"></i>BFGS</li><li><i style="color:var(--ink)"></i>Steepest descent</li></ul>
+<svg id="descent" role="img" aria-label="Paths of three optimisation methods across Rosenbrock's valley" style="cursor:crosshair"></svg>
+<div class="tools-row"><button id="reset">Back to the usual start</button></div>
+<p><b>Steepest descent</b> follows the negative gradient, which points across the valley rather than along it, so it zig-zags and never finishes. <b>Newton</b> solves a linear system with the second derivatives at each step and curves with the valley. <b>BFGS</b> never forms the second derivatives: it builds an approximation from the steps it has already taken, and gets most of the benefit for a fraction of the cost. That is why quasi-Newton methods are the default almost everywhere.</p></div>
+<div role="tabpanel" id="p-b" aria-labelledby="t-b"><p>Now add constraints. The problem is to find the point of the shaded triangle closest to a target. Drag the grey dot.</p>
+<ul class="key"><li><i style="color:var(--point)"></i>What the objective wants</li><li><i style="color:var(--ink)"></i>What each active constraint pushes back</li></ul>
+<svg id="kkt" role="img" aria-label="A feasible triangle, a target outside it, and the gradient balance at the closest point" style="cursor:grab;touch-action:none"></svg>
+<p class="say" id="kktSay" role="status"></p>
+<p>Active constraints: <b id="active"></b>. Their multipliers:</p>
+<div class="figures" id="mus"></div>
+<p>A multiplier is zero when its constraint is slack and positive when the constraint is holding the solution back. Its size is the price of that constraint: relax it by one unit and the objective improves by about that much. Negative multipliers are impossible at a solution, which is how a method knows to drop a constraint from the active set.</p></div>
+<div role="tabpanel" id="p-c" aria-labelledby="t-c"><p>An interior point method refuses to touch the boundary. It adds a barrier that becomes infinite at the edge, solves that easier problem, then weakens the barrier and repeats. The points it visits trace the central path.</p>
+<label class="slide" for="mu">Barrier strength μ = <output id="muV" for="mu"></output><input type="range" id="mu" min="0" max="18" value="10"></label>
+<div class="figures"><div><strong id="gap">–</strong><span>distance from the true solution</span></div></div>
+<svg id="barrier" role="img" aria-label="The central path approaching the solution as the barrier is weakened"></svg>
+<p>As μ falls the path bends towards the corner and the gap closes. This is what IPOPT is doing: a sequence of Newton steps on a smoothed problem, with μ driven towards zero. It is also why interior point methods dislike being started on the boundary, and why a good starting point is a strictly feasible one.</p></div>
+</section>
+<figure class="film"><video src="../media/barrier.mp4" poster="../media/barrier.jpg" muted loop playsinline controls preload="none" aria-label="The interior point central path as the barrier parameter is reduced"></video><figcaption>An interior point method never touches the edge. It adds a barrier that is infinite at the boundary, solves that, then weakens the barrier and repeats. The orange dot is the solution of each barrier problem, and the dotted line is the central path it traces towards the corner.</figcaption></figure>
+<div class="text">
+<h2>Convexity is the real dividing line</h2>
+<p>Engineers tend to sort problems into linear and nonlinear. Solvers sort them into convex and not. In a convex problem any local minimum is the global one, and a solver can prove it. Outside that class, <i>optimal</i> means <i>no better point nearby</i>, and nothing more.</p>
+<ul class="barriers">
+<li><b>Linear programming</b><span>Convex. Simplex or interior point. Millions of variables are routine.</span></li>
+<li><b>Quadratic programming</b><span>Convex if the matrix is positive semidefinite. This is what linear predictive control solves, in milliseconds.</span></li>
+<li><b>Nonlinear programming</b><span>Convex only by accident. Interior point (IPOPT) or sequential quadratic programming. Local answers, so the starting point matters.</span></li>
+<li><b>Mixed-integer</b><span>Yes-or-no decisions. Branch and bound, with a convex relaxation at every node. The relaxation is where the real work happens.</span></li>
+</ul>
+<h2>Where the derivatives come from</h2>
+<p>Every method above needs a gradient, and the good ones want second derivatives. There are three ways to get them, and the choice is not a detail.</p>
+<ul>
+<li><b>Finite differences.</b> One extra evaluation per variable, and an accuracy that is a compromise between truncation and round-off. Fine for a handful of variables, hopeless for thousands.</li>
+<li><b>By hand.</b> Exact and fast, until the model changes.</li>
+<li><b>Automatic differentiation.</b> The expression is built as a graph, and the chain rule is applied to it exactly, at machine precision, in reverse mode for about the cost of one extra evaluation regardless of how many variables there are.</li>
+</ul>
+<p>This is the real reason to write a model in CasADi, Pyomo or GAMS rather than as a plain function. You are not getting syntax: you are handing the solver exact derivatives and a sparsity pattern it can exploit.</p>
+<h2>When a solver says no</h2>
+<ul>
+<li><b>Infeasible.</b> Often two constraints that cannot both hold, or a bound written in the wrong units. Relax the suspects one at a time, or solve a problem that minimises the violation.</li>
+<li><b>Unbounded.</b> Nearly always a missing constraint.</li>
+<li><b>Slow.</b> Look at the sparsity and the scaling before blaming the solver. Variables that differ by six orders of magnitude will wreck a Newton step.</li>
+<li><b>Converged, but wrong.</b> A local minimum. Start from several points, or reformulate.</li>
+</ul>
+<h2>What I use</h2>
+<p>For nonlinear programmes, <b>IPOPT</b> through <b>Pyomo</b> or <b>CasADi</b>, with the HSL linear solvers underneath for the larger ones; <b>GAMS</b> where a model already lives there. For predictive control, <b>do-mpc</b> on top of CasADi. For problems with no useful derivatives at all, such as tuning a model whose every evaluation is a training run, <b>Optuna</b> or <a href="bayesian-optimisation.html">Bayesian optimisation</a>.</p>
+<div class="takeaway"><p>A solver is a few lines of linear algebra in a loop. Knowing which few tells you why it is slow, why it stopped, and whether to believe it.</p></div>
+<details class="maths"><summary>Show the conditions</summary>
+<p>With multipliers μ for the inequalities and λ for the equalities, a point is a candidate solution when</p>
+<p class="eq">∇f(x) + Σ μ<sub>i</sub> ∇g<sub>i</sub>(x) + Σ λ<sub>j</sub> ∇h<sub>j</sub>(x) = 0</p>
+<p class="eq">g(x) ≤ 0,&nbsp;&nbsp; h(x) = 0,&nbsp;&nbsp; μ ≥ 0,&nbsp;&nbsp; μ<sub>i</sub> g<sub>i</sub>(x) = 0</p>
+<p>The last of these is complementary slackness: a constraint is either tight or has a zero multiplier. These are the Karush–Kuhn–Tucker conditions. They are necessary at any decent solution, and sufficient when the problem is convex.</p>
+<p>An interior point method replaces the last condition with μ<sub>i</sub> s<sub>i</sub> = μ for slack s and a barrier parameter μ &gt; 0, solves the resulting smooth system by Newton's method, and shrinks μ. The demo above solves each barrier problem exactly and reports the distance to the exact solution, which the second tab computes by enumerating active sets.</p>
+<p>Newton's direction solves ∇²f(x) p = −∇f(x). BFGS keeps an approximation of the inverse Hessian and updates it from the change in gradient after each step. Both use the same backtracking line search here, with the Armijo condition.</p>
+</details>
+<div class="source"><p><b>Where I have used this:</b> nonlinear programmes for <a href="https://doi.org/10.69997/sct.198589">self-sufficient biomethane systems</a> (with Meshkat Dolat and Michael Short, 2026), parameter estimation in my <a href="https://doi.org/10.13140/RG.2.2.27352.26883">PhD thesis</a>, and predictive control in <a href="https://github.com/benmola/OpenAD-lib">OpenAD-lib</a>.</p>
+<p class="next">Next: <a href="predictive-control.html">Turning a control problem into a solver's problem</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/numeric.js"></script>
+<script src="../src/js/kkt.js"></script>
+<script src="../src/js/opt.js"></script>
+<script src="../src/js/tabs.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting a language model inside an engineering tool | Benaissa Dekhici</title>
+<meta name="description" content="An architecture for using a language model in a technical tool: it reads and writes words, something else computes. With a guide to which size of model each job needs.">
+<link rel="canonical" href="https://benmola.github.io/posts/llm-tools.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Putting a language model inside an engineering tool">
+<meta property="og:description" content="An architecture for using a language model in a technical tool: it reads and writes words, something else computes. With a guide to which size of model each job needs.">
+<meta property="og:url" content="https://benmola.github.io/posts/llm-tools.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>Putting a language model inside an engineering tool</h1><p class="lead">One diagram, one rule: the model handles the words, and something that cannot improvise handles the numbers.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<div class="text">
+<p>A language model is excellent at turning a half-formed sentence into a well-formed request, and at explaining a result afterwards. It is unreliable at arithmetic that somebody will act on. So put it at both ends and nothing in between.</p>
+</div>
+<figure class="flow"><svg viewBox="0 0 1000 330" role="img" aria-label="A person asks in words; a language model turns it into a structured request; a validator checks it; tools compute; the result is recorded and explained back."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect x="10" y="118" width="120" height="64" rx="9" fill="#1f4d44"/><text x="70.0" y="144" text-anchor="middle" fill="#eef5f2" font-size="16" font-weight="600">A person</text><text x="70.0" y="165" text-anchor="middle" fill="#eef5f2" font-size="14" opacity=".8">asks in words</text><path d="M136 150L178 150" stroke="var(--soft)" stroke-width="2.5" marker-end="url(#a)"/><rect x="184" y="118" width="150" height="64" rx="9" fill="#f0b93a"/><text x="259.0" y="144" text-anchor="middle" fill="#1b1a10" font-size="16" font-weight="600">Language model</text><text x="259.0" y="165" text-anchor="middle" fill="#1b1a10" font-size="14" opacity=".8">turns it into fields</text><path d="M340 150L382 150" stroke="var(--soft)" stroke-width="2.5" marker-end="url(#a)"/><rect x="388" y="118" width="130" height="64" rx="9" fill="#1f4d44"/><text x="453.0" y="144" text-anchor="middle" fill="#eef5f2" font-size="16" font-weight="600">Validator</text><text x="453.0" y="165" text-anchor="middle" fill="#eef5f2" font-size="14" opacity=".8">shape and limits</text><path d="M524 150L566 150" stroke="var(--soft)" stroke-width="2.5" marker-end="url(#a)"/><rect x="572" y="96" width="150" height="110" rx="9" fill="#2f6a5e"/><text x="647.0" y="122" text-anchor="middle" fill="#eef5f2" font-size="16" font-weight="600">Tools</text><text x="647" y="140" text-anchor="middle" fill="#eef5f2" font-size="13.500" opacity=".85">simulator</text><text x="647" y="160" text-anchor="middle" fill="#eef5f2" font-size="13.500" opacity=".85">solver · database</text><text x="647" y="180" text-anchor="middle" fill="#eef5f2" font-size="13.500" opacity=".85">search · schedule</text><path d="M728 150L770 150" stroke="var(--soft)" stroke-width="2.5" marker-end="url(#a)"/><rect x="776" y="118" width="130" height="64" rx="9" fill="#1f4d44"/><text x="841.0" y="144" text-anchor="middle" fill="#eef5f2" font-size="16" font-weight="600">The record</text><text x="841.0" y="165" text-anchor="middle" fill="#eef5f2" font-size="14" opacity=".8">inputs and results</text><path d="M841 186V246H259V186" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#a)"/><text x="550" y="268" text-anchor="middle" fill="var(--soft)" font-size="14">the same model explains the result in words</text><path d="M453 114V64H259V114" fill="none" stroke="var(--point)" stroke-width="2.5" marker-end="url(#a)"/><text x="356" y="48" text-anchor="middle" fill="var(--point)" font-size="14">rejected: try again, with the reason</text><text x="647" y="226" text-anchor="middle" fill="var(--soft)" font-size="14" font-weight="600">every number comes from here</text></svg>
+<figcaption>The whole pattern. The model never produces a number the user sees; it produces a request, and reads an answer back. Everything inside the middle three boxes is ordinary software you can test.</figcaption>
+</figure>
+<section class="demo" aria-labelledby="dh">
+<h2 id="dh">How big a model do you need?</h2>
+<p>Usually smaller than people assume. Pick a job.</p>
+<div class="jobs" id="jobs" role="group" aria-label="Jobs"></div>
+<p class="say" id="why" role="status"></p>
+<svg id="tiers" class="tiers" role="img" aria-label="Three tiers of model: on a laptop, on one GPU, and hosted"></svg>
+</section>
+<div class="text">
+<h2>What crosses each boundary</h2>
+<p>Into the model, a prompt with one job and a named output shape:</p>
+</div>
+<div class="text"><pre tabindex="0"><code>You turn a request into fields. Do not answer it.
+Return JSON only:
+  &quot;quantity&quot;: number
+  &quot;units&quot;: string
+  &quot;horizon_days&quot;: number</code></pre>
+<p>Out of it, fields rather than prose, so that nothing has to be read by a regular expression:</p>
+<pre tabindex="0"><code>{&quot;quantity&quot;: 1.2, &quot;units&quot;: &quot;per day&quot;, &quot;horizon_days&quot;: 10}</code></pre>
+<p>Models still wrap this in code fences, add a sentence in front, or lose a brace. Schema-enforced decoding and the tool-calling interfaces in most model APIs remove that whole class of bug; where they are not available, parse defensively and reject anything malformed. Never evaluate the text as code.</p>
+<h2>Five rules</h2>
+<ul>
+<li><b>Numbers come from tools.</b> If the model says a number that nobody computed, it does not reach the screen.</li>
+<li><b>Show the request it built.</b> Three fields on screen let a user catch a misreading in a second.</li>
+<li><b>It proposes; a person disposes.</b> Keep a manual path with the same controls, always one click away.</li>
+<li><b>A failed parse is not a dead end.</b> Fall back, say so, and offer the manual path.</li>
+<li><b>Record the structured request, not the prose.</b> What you save has to be reproducible.</li>
+</ul>
+<h2>Where the loop comes in</h2>
+<p>If the tool can judge its own output, the failure becomes the next prompt: <i>that plan broke this limit, try again</i>. Propose, compute, check, repeat. That is an agent, and it needs a cap on attempts and a log of every one.</p>
+<p>I built a prototype of exactly this: a small model served locally, a simulator behind an HTTP service, and a front end showing the proposal, the reasoning and a manual override. I did also check the shortcut of asking the model for the answer directly. Over ten questions with known answers it got the direction right every time and the number wrong by about half, and the same question twice gave 16 and then 50. That is the entire argument for the diagram above.</p>
+<div class="takeaway"><p>Let the model handle the words. Give the numbers to something that cannot improvise.</p></div>
+<div class="source"><p>The prototype combines a locally served model, a FastAPI simulation service and a Streamlit front end. The repository is private at the moment.</p>
+<p class="next">Next: <a href="optimisation.html">What a solver actually does</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/models.js"></script>
+</body>
+</html>

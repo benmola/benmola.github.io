@@ -83,3 +83,27 @@ article.post { padding-bottom: clamp(56px, 8vw, 104px); }
 .barriers li { display: grid; grid-template-columns: 250px 1fr; gap: 4px 28px; padding-block: 16px; border-top: 1px solid var(--rule); }
 .barriers b { font: 500 22px/1.2 var(--serif); }
 @media (max-width: 700px) { .streams, .barriers li { grid-template-columns: 1fr; } .tools-list button { grid-template-columns: 1fr auto; } .tools-list .dots { grid-column: 1 / -1; } }
+.asks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.asks button { min-height: 44px; padding: 9px 14px; text-align: start; line-height: 1.35; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.asks button:hover { border-color: var(--ink); }
+.asks button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.figures .dot, .figures .line { display: inline-block; vertical-align: middle; width: 11px; height: 11px; border-radius: 50%; background: var(--point); }
+.figures .open { background: none; border: 2px solid var(--ink); }
+.figures .line { width: 20px; height: 3px; border-radius: 0; background: var(--model); }
+blockquote { margin: 10px 0 0; max-width: 70ch; font: 400 19px/1.45 var(--serif); }
+.square { max-width: 520px; }
+.square canvas, .maps canvas { border-radius: 6px; }
+.maps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+.maps figure { margin: 0; }
+.maps canvas { margin-top: 8px; }
+.maps figcaption { margin-top: 8px; font-size: 15px; color: var(--soft); }
+@media (max-width: 760px) { .asks { grid-template-columns: 1fr; } .maps { grid-template-columns: 1fr 1fr; } }
+.flow { width: min(100% - max(6vw, 24px), 1040px); margin: 40px auto 0; }
+.flow svg { display: block; width: 100%; }
+.flow figcaption { margin-top: 14px; color: var(--soft); font-size: 16px; }
+.jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.jobs button { min-height: 44px; padding: 9px 14px; text-align: start; line-height: 1.35; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.jobs button:hover { border-color: var(--ink); }
+.jobs button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.demo .tiers text { font: 15px var(--sans); fill: var(--ink); }
+@media (max-width: 760px) { .jobs { grid-template-columns: 1fr; } }

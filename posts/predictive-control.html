@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a control problem into a solver's problem | Benaissa Dekhici</title>
+<meta name="description" content="How an optimal control problem becomes a finite nonlinear programme: single shooting, multiple shooting and collocation, the terminal cost, and why the sparsity pattern decides the speed.">
+<link rel="canonical" href="https://benmola.github.io/posts/predictive-control.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turning a control problem into a solver's problem">
+<meta property="og:description" content="How an optimal control problem becomes a finite nonlinear programme: single shooting, multiple shooting and collocation, the terminal cost, and why the sparsity pattern decides the speed.">
+<meta property="og:url" content="https://benmola.github.io/posts/predictive-control.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>Turning a control problem into a solver's problem</h1><p class="lead">Predictive control is optimisation in a loop. The interesting part is how a problem in continuous time becomes something a solver can actually hold.</p><p class="by">Benaissa Dekhici, December 2026. Ten-minute read.</p></div></header>
+<div class="text">
+<p>Model predictive control is easy to state. At each instant, solve an optimal control problem starting from where you are, apply the first move, throw the rest away, and solve again a moment later.</p>
+<div class="eq-row">minimise ∫ ℓ(x, u) dt + E(x(T))&nbsp;&nbsp; subject to&nbsp;&nbsp; ẋ = f(x, u),&nbsp; x(0) = x̄,&nbsp; u ∈ U</div>
+<p>As written this is infinite-dimensional: u is a function of time, not a list of numbers. Everything practical about MPC comes from how that gets turned into something finite, and from what you put in the terminal term E.</p>
+<p>The plant below is the Van der Pol oscillator, the usual test case. Its origin is unstable and it has an attracting limit cycle, so doing nothing is not an option.</p>
+<div class="eq-row">ẋ₁ = x₂,&nbsp;&nbsp; ẋ₂ = μ(1 − x₁²) x₂ − x₁ + u,&nbsp;&nbsp; |u| ≤ 1</div>
+</div>
+<figure class="film"><video src="../media/receding.mp4" poster="../media/receding.jpg" muted loop playsinline controls preload="none" aria-label="The receding horizon: a plan made, one move applied, and the plan remade"></video><figcaption>The shaded window is the horizon. At each instant the controller solves the whole problem inside it, applies only the first input, and throws the rest away. The plan it keeps discarding is what makes it able to respect constraints and still react to what actually happened.</figcaption></figure>
+<section class="demo" aria-labelledby="dh">
+<h2 id="dh">Two things that decide everything</h2>
+<div class="tabs" role="tablist" aria-label="Predictive control"><button role="tab" id="t-a" aria-controls="p-a">The horizon and the terminal cost</button><button role="tab" id="t-b" aria-controls="p-b">Becoming a solver problem</button></div>
+<div role="tabpanel" id="p-a" aria-labelledby="t-a"><p>The controller re-solves the problem every 0.2 seconds and applies only the first input.</p>
+<label class="slide" for="N">Horizon: <output id="NV" for="N"></output><input type="range" id="N" min="2" max="20" value="3"></label>
+<div class="tools-row"><button id="term" aria-pressed="true">Add a terminal cost</button></div>
+<p class="say" id="mpcSay" role="status"></p>
+<div class="figures"><div><strong id="cost">–</strong><span>total cost over the run</span></div><div><strong id="settle">–</strong><span>time to reach the origin</span></div><div><strong id="solve">–</strong><span>ms per decision, in your browser</span></div></div>
+<label class="slide" for="at">Show the plan made at t = <output id="atV" for="at"></output><input type="range" id="at" min="0" max="59" value="20"></label>
+<ul class="key"><li><i style="color:var(--ink)"></i>x₁</li><li><i style="color:var(--point)"></i>x₂</li><li><i style="color:var(--model)"></i>the plan at that moment</li></ul>
+<svg id="loop" role="img" aria-label="Closed-loop states and input of the Van der Pol oscillator under predictive control"></svg>
+<p>Turn the terminal cost off and shorten the horizon. The controller behaves as though the world ends at the edge of its window, and it will happily arrive there at speed. Switch the terminal cost back on and a horizon of three does almost as well as twenty. That term is standing in for all the cost beyond the window, which is the whole trick behind proving that MPC is stable at all.</p></div>
+<div role="tabpanel" id="p-b" aria-labelledby="t-b"><p>The continuous problem has to become a finite one. There are three standard ways, and they differ in what counts as an unknown.</p>
+<div class="tools-row" id="kinds" role="group" aria-label="Transcription method"><button data-kind="single" aria-pressed="true">Single shooting</button><button data-kind="multiple" aria-pressed="false">Multiple shooting</button><button data-kind="collocation" aria-pressed="false">Collocation</button></div>
+<label class="slide" for="Nt">Horizon: <output id="NtV" for="Nt"></output> steps<input type="range" id="Nt" min="4" max="24" value="12"></label>
+<p class="say"><b id="kindName"></b>. <span id="kindSay"></span></p>
+<div class="figures"><div><strong id="vars">–</strong><span>unknowns</span></div><div><strong id="eqs">–</strong><span>equations</span></div><div><strong id="dens">–</strong><span>of the Jacobian is non-zero</span></div></div>
+<ul class="key"><li><i style="color:var(--point)"></i>inputs</li><li><i style="color:var(--model)"></i>states</li><li><i style="color:var(--soft)"></i>collocation points</li></ul>
+<svg id="spars" role="img" aria-label="Sparsity pattern of the constraint Jacobian for the chosen transcription"></svg>
+<p>Single shooting has the fewest unknowns and the worst structure. The others look wasteful and are not: a solver works on the sparsity pattern, not the variable count, and a banded matrix of 182 unknowns factorises faster than a dense one of 24.</p>
+<p>There is a second reason to avoid single shooting. Because every input affects every later state through the integrator, errors compound along the horizon. On an unstable system that growth is exponential.</p>
+<svg id="sens" role="img" aria-label="Growth of the sensitivity of the final state to the first input"></svg>
+<p>On this plant, started near its unstable origin, the effect of the first input on the last state grows about tenfold over thirty steps. Mild here; on a stiff reactor model it is the difference between converging and not.</p></div>
+</section>
+<div class="text">
+<h2>What makes it fast</h2>
+<ul>
+<li><b>Linear model, quadratic cost, linear constraints.</b> The problem is a convex QP. One is solved to optimality in well under a millisecond, which is why linear MPC runs on embedded hardware.</li>
+<li><b>Nonlinear model.</b> An NLP at every step, solved by interior point or SQP. Expensive, except that the previous answer is an excellent starting guess.</li>
+<li><b>Warm starting.</b> Shift last step's solution forward by one and use it to start. In practice this cuts the iterations to a handful.</li>
+<li><b>The real-time iteration.</b> Do not solve the problem at all: take one Newton step from the previous solution and apply the result. Provided the state does not move far between samples, the error stays bounded.</li>
+</ul>
+<h2>Whether it works at all</h2>
+<p>Two properties have to be argued, not assumed.</p>
+<ul>
+<li><b>Recursive feasibility.</b> If a plan exists now, one must still exist next time. It is not automatic: a controller can steer into a corner from which every continuation breaks a constraint. The usual fix is a terminal set the controller must be able to reach and stay inside.</li>
+<li><b>Stability.</b> The standard argument makes the optimal cost a Lyapunov function. It needs a terminal cost that is an upper bound on the remaining cost, and a terminal set that is invariant. Then the cost decreases every step, and the state has nowhere to go but the target.</li>
+</ul>
+<p>Hard constraints on states deserve suspicion for the same reason. Noise or a slightly wrong model can make them unreachable, and an infeasible solve returns nothing at all. Softening them with a penalty keeps the controller answering.</p>
+<h2>Where the model comes from</h2>
+<p>MPC needs a model good enough over one horizon, not forever. That is a lower bar than it sounds, and it is why identified and reduced models earn their place: <a href="dmdc-am2.html">a linear model fitted to data</a>, <a href="adm1-seven-states.html">a large mechanistic model cut down</a>, or <a href="koopman-chemostat.html">a Koopman model that keeps the problem convex</a> while the plant stays nonlinear.</p>
+<div class="takeaway"><p>The controller is the easy part. The horizon, the terminal term and the transcription are where the behaviour, the stability argument and the run time are all decided.</p></div>
+<details class="maths"><summary>Show the transcription</summary>
+<p>Divide the horizon into N intervals and hold the input constant on each. Let F(x, u) be one step of an integrator.</p>
+<p><b>Single shooting.</b> Unknowns are u₀ … u<sub>N−1</sub>. States are substituted out: x<sub>k</sub> = F(…F(x̄, u₀)…, u<sub>k−1</sub>). Small and dense.</p>
+<p><b>Multiple shooting.</b> Unknowns are the inputs and the states at every node, with N equality constraints</p>
+<p class="eq">x<sub>k+1</sub> − F(x<sub>k</sub>, u<sub>k</sub>) = 0</p>
+<p>Each one touches only x<sub>k</sub>, u<sub>k</sub> and x<sub>k+1</sub>, which is where the banded structure comes from.</p>
+<p><b>Collocation.</b> Represent the state on each interval by a polynomial and require the differential equation to hold exactly at d chosen points. The integrator disappears into the constraints, and nothing in the problem calls an ODE solver.</p>
+<p>The figure counts unknowns, equations and non-zeros for two states, one input and d = 3. The horizon demo solves each problem with a projected gradient method on the inputs, which is enough for a page but is not what a real implementation would use; the stage cost is x₁² + x₂² + 0.05u², and the terminal cost 10(x₁² + x₂²).</p>
+</details>
+<div class="source"><p><b>Background:</b> J. B. Rawlings, D. Q. Mayne and M. M. Diehl, <i>Model Predictive Control: Theory, Computation and Design</i>. For the transcription, M. Diehl's work on direct multiple shooting and the real-time iteration.</p>
+<p><b>Where I have used it:</b> my <a href="https://doi.org/10.13140/RG.2.2.27352.26883">PhD thesis</a>, <a href="https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf">Koopman predictive control of a bioreactor</a> (2023), the controller in <a href="https://github.com/benmola/OpenAD-lib">OpenAD-lib</a>, and heating control in the Innovate UK D-Xpert project.</p>
+<p class="next">Next: <a href="optimisation.html">What a solver actually does</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/ocp.js"></script>
+<script src="../src/js/mpcth.js"></script>
+<script src="../src/js/tabs.js"></script>
+</body>
+</html>

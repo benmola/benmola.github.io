@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the algorithm | Benaissa Dekhici</title>
+<meta name="description" content="Watch Bayesian optimisation choose its next experiment, then play against it. Gaussian processes, acquisition functions and why it beats a grid, mostly in pictures.">
+<link rel="canonical" href="https://benmola.github.io/posts/bayesian-optimisation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beat the algorithm">
+<meta property="og:description" content="Watch Bayesian optimisation choose its next experiment, then play against it. Gaussian processes, acquisition functions and why it beats a grid, mostly in pictures.">
+<meta property="og:url" content="https://benmola.github.io/posts/bayesian-optimisation.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>Beat the algorithm</h1><p class="lead">Twelve experiments to find the best setting. Watch the method decide where to spend them, then try to beat it.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<div class="text">
+<p>Some questions are expensive to ask: a laboratory trial, a flow simulation, a training run. You cannot try everything, so each experiment has to earn its place.</p>
+</div>
+<figure class="film"><video src="../media/bo.mp4" poster="../media/bo.jpg" muted loop playsinline controls preload="none" aria-label="A Gaussian process updating as experiments are added, with the expected improvement below"></video><figcaption>After each result the method redraws what it believes and how sure it is, then scores every untried setting by how much better than the current best it might be. The highest score is the next experiment. Notice it does not always go where the best guess is highest.</figcaption></figure>
+<div class="text">
+<p>Two forces pull against each other. <b>Exploit:</b> look near the best result so far. <b>Explore:</b> look where the band is widest, because that is where a surprise is still possible. The score combines them in one number.</p>
+</div>
+<section class="demo" aria-labelledby="dh">
+<h2 id="dh">Your turn</h2>
+<div class="tabs" role="tablist" aria-label="Bayesian optimisation"><button role="tab" id="t-a" aria-controls="p-a">Play</button><button role="tab" id="t-b" aria-controls="p-b">Look inside</button><button role="tab" id="t-c" aria-controls="p-c">Does it work?</button></div>
+<div role="tabpanel" id="p-a" aria-labelledby="t-a"><p class="say" id="verdict" role="status"></p>
+<div class="figures"><div><strong id="left">–</strong><span>experiments left</span></div><div><strong id="mine">–</strong><span>your best</span></div><div><strong id="its">–</strong><span>the algorithm’s best</span></div></div>
+<div class="square"><canvas id="game" tabindex="0" role="img" aria-label="Hidden map of 21 by 21 settings. Use the arrow keys to move and Enter to run an experiment." style="cursor:crosshair"></canvas></div>
+<ul class="key"><li><i class="dot" style="background:#ffffff;border:1.500px solid #0f2f2a"></i>Your experiments</li><li><i class="dot" style="background:#8cc8ff;border:1.500px solid #0f2f2a"></i>The algorithm’s, revealed at the end</li><li><i class="dot" style="background:#ff9d82;border:1.500px solid #0f2f2a"></i>The true best</li></ul>
+<div class="tools-row"><button class="go" id="new">New map</button></div>
+<p>Two settings, one result. Brighter is better. The maps are made up, and you both start from the same three experiments.</p></div>
+<div role="tabpanel" id="p-b" aria-labelledby="t-b"><p>The same thing in two dimensions, one step at a time. Blue marks the experiment it wants next.</p>
+<div class="tools-row"><button class="go" id="step">Run the next experiment</button><button id="fresh">New map</button></div>
+<div class="tools-row" id="rules" role="group" aria-label="How it chooses"><button data-rule="EI" aria-pressed="true">Expected improvement</button><button data-rule="PI" aria-pressed="false">Probability of improvement</button><button data-rule="UCB" aria-pressed="false">Upper confidence bound</button></div>
+<p class="say" id="ruleSay" role="status"></p>
+<div class="figures"><div><strong id="used">–</strong><span>experiments run</span></div><div><strong id="found">–</strong><span>best found</span></div></div>
+<div class="maps"><figure><canvas id="mean" role="img" aria-label="Best guess"></canvas><figcaption>What it believes</figcaption></figure><figure><canvas id="unsure" role="img" aria-label="Uncertainty"></canvas><figcaption>Where it is unsure</figcaption></figure><figure><canvas id="score" role="img" aria-label="Value of each next experiment"></canvas><figcaption>What each experiment is worth</figcaption></figure><figure><canvas id="real" role="img" aria-label="The true map"></canvas><figcaption>The truth, never seen</figcaption></figure></div></div>
+<div role="tabpanel" id="p-c" aria-labelledby="t-c"><svg id="bench" role="img" aria-label="Best result found against number of experiments, for Bayesian optimisation, a grid and random choices"></svg>
+<p>Averaged over 300 maps. After 15 experiments the method reaches 97% of the best possible, against 87% for a grid and 86% for random choices. Told the wrong smoothness, by nearly a factor of two either way, it still reaches 96%.</p></div>
+</section>
+<div class="text">
+<h2>Good uses</h2>
+<ul>
+<li><b>Tuning models,</b> where every evaluation is a training run. My <a href="https://github.com/benmola/Quick-Step-by-Step-Tutorial-on-Bayesian-Optimisation-">tutorial notebooks</a> do this for a random forest and a neural network.</li>
+<li><b>Slow simulations.</b> In a project with the Carbon Recycling Network I linked computational fluid dynamics to reaction kinetics, where one design evaluation was far too costly to grid-search.</li>
+<li><b>Laboratory and pilot trials,</b> where a result takes days or weeks.</li>
+</ul>
+<h2>Poor uses</h2>
+<ul>
+<li><b>Cheap questions.</b> If a trial takes a second, try thousands.</li>
+<li><b>Very many settings.</b> Beyond about twenty it struggles without extra structure.</li>
+<li><b>Moving targets.</b> It assumes a repeat gives a similar answer.</li>
+</ul>
+<div class="takeaway"><p>The best next experiment is not always the one you expect to win. Sometimes it is the one that will teach you the most.</p></div>
+<details class="maths"><summary>Show the maths</summary>
+<p>The belief is a <a href="gaussian-process.html">Gaussian process</a>, giving a mean μ(x) and a standard deviation s(x) everywhere. With the best result so far f* and z = (μ − f*) / s, the three scores are</p>
+<p class="eq">EI = (μ − f*) Φ(z) + s φ(z)</p>
+<p class="eq">PI = Φ(z),&nbsp;&nbsp;&nbsp;&nbsp; UCB = μ + 2s</p>
+<p>where Φ and φ are the normal distribution and its density. The maps are random smooth functions with a length scale of 0.18 on a unit square; the film uses one dimension and a length scale of 0.11. In the comparison UCB reached 96% after 15 experiments and PI 94%.</p>
+</details>
+<div class="source"><p>I worked through this material at the <a href="https://www.imperial.ac.uk/a-z-research/process-systems-engineering/courses-and-seminars/summer-school/">Sargent Centre summer school on Bayesian optimisation</a> at Imperial College London, September 2024.</p>
+<p>It sits inside the wider picture in <a href="optimisation.html">what a solver actually does</a>, as the method to reach for when there are no useful derivatives at all.</p>
+<p class="next">Next: <a href="gaussian-process.html">What a Gaussian process knows, and doesn’t</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/landscape.js"></script>
+<script src="../src/js/bayes.js"></script>
+<script src="../src/js/tabs.js"></script>
+</body>
+</html>

@@ -19,6 +19,9 @@ data/post-adm1.json      Results for the ADM1 post, made by scripts/make_adm1_po
 data/post-mtgp.json      Output of the ESCAPE 35 multi-task GP code, for the GP post
 data/post-koopman.json   EDMD models for the Koopman post
 data/post-openad.json    OpenAD-lib results for the library tour
+data/post-llm.json       Language-model test results for the LLM post
+src/js/numeric.js        Linear algebra and descent methods used by the theory posts
+src/js/kkt.js, ocp.js    The constrained problem and the optimal control problem behind them
 media/                   Videos and their poster images
 sitemap.xml              Add new posts here
 pages/                   Redirects from the old page addresses
