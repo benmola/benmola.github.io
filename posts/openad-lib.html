@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAD-lib, from feedstock to control | Benaissa Dekhici</title>
+<meta name="description" content="A tour of the open-source Python library for anaerobic digestion: mix feedstocks, simulate ADM1, learn from data, calibrate and control, with real results at each step.">
+<link rel="canonical" href="https://benmola.github.io/posts/openad-lib.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAD-lib, from feedstock to control">
+<meta property="og:description" content="A tour of the open-source Python library for anaerobic digestion: mix feedstocks, simulate ADM1, learn from data, calibrate and control, with real results at each step.">
+<meta property="og:url" content="https://benmola.github.io/posts/openad-lib.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>OpenAD-lib, from feedstock to control</h1><p class="lead">Digestion research is scattered across scripts that do not talk to each other. This library puts the whole chain in one place. Here it is, step by step, with real results.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<div class="text">
+<p>A digital twin of a digester needs five things: a description of what goes in, a model of the biology, a model that learns from data, a way to fit both to a plant, and a controller. Usually each lives in a different language, with its own units and names.</p>
+<p>OpenAD-lib is an open-source Python library that puts them behind one interface. Every figure below comes from running it on its own sample data.</p>
+</div>
+<section class="demo" aria-labelledby="dh">
+<h2 id="dh">Five steps, one import</h2>
+<div class="tabs" role="tablist" aria-label="OpenAD-lib steps"><button role="tab" id="t-a" aria-controls="p-a">Feedstock</button><button role="tab" id="t-b" aria-controls="p-b">Simulate</button><button role="tab" id="t-c" aria-controls="p-c">Learn</button><button role="tab" id="t-d" aria-controls="p-d">Calibrate</button><button role="tab" id="t-e" aria-controls="p-e">Control</button></div>
+<div role="tabpanel" id="p-a" aria-labelledby="t-a"><p>Mix a daily recipe. The library stores the solids content and methane potential of common feedstocks, with their spread, so uncertainty is there from the first step.</p>
+<div class="sliders" id="mix"></div>
+<div class="figures"><div><strong id="total">–</strong><span>methane potential, m³ per day</span></div><div><strong id="plus">–</strong><span>95% range, from feedstock spread alone</span></div></div>
+<svg id="bars" role="img" aria-label="Methane potential of each feedstock in the recipe, in cubic metres per day"></svg>
+<p>This is the potential of the material. What a plant reaches depends on time and biology, which is the next step.</p><pre tabindex="0"><code>import openad_lib as openad
+
+library = openad.FeedstockLibrary()
+maize = library.get(&quot;Maize&quot;)
+mix = library.create_mixture([&quot;Maize&quot;, &quot;Chicken Litter&quot;], [0.7, 0.3])</code></pre></div>
+<div role="tabpanel" id="p-b" aria-labelledby="t-b"><p>The recipe becomes the input of ADM1, the standard mechanistic model, with 38 states. This run uses a real feeding log and the default parameters, with no fitting.</p>
+<ul class="key"><li><i style="color:color-mix(in srgb, var(--ink) 35%, transparent);border-top-width:6px"></i>Measured at the plant</li><li><i style="color:var(--model)"></i>ADM1, not calibrated</li></ul>
+<svg id="adm1" role="img" aria-label="Measured and simulated biogas over 150 days"></svg>
+<p>The simulation needs about two months to forget its assumed starting state. After day 60 it is within 3% of the plant on average. The early days are a reminder that a digital twin also needs a good starting point.</p><pre tabindex="0"><code>influent = openad.acod.generate_influent_data(&quot;feed_log.csv&quot;)
+results = openad.ADM1Model().simulate(influent)
+biogas = results[&quot;q_gas&quot;]</code></pre></div>
+<div role="tabpanel" id="p-c" aria-labelledby="t-c"><p>Where biology is hard to pin down, learn from data. The library includes an LSTM network and a multi-task Gaussian process that reports its own uncertainty.</p>
+<ul class="key"><li><i class="dot"></i>Measured</li><li><i style="color:var(--model)"></i>Gaussian process</li><li><i class="band"></i>95% band</li></ul>
+<svg id="learn" role="img" aria-label="Gaussian process prediction of biogas with a 95% band"></svg>
+<p>Half of these days were used for training. See <a href="gaussian-process.html">what a Gaussian process knows, and doesn’t</a> for what that does and does not prove.</p><pre tabindex="0"><code>model = openad.MultitaskGP(num_tasks=3, num_latents=3, log_transform=True)
+model.fit(X_train, Y_train, epochs=500)
+mean, lower, upper = model.predict(X_test, return_std=True)</code></pre></div>
+<div role="tabpanel" id="p-d" aria-labelledby="t-d"><p>AM2 is small enough to control with, but its parameters must suit the plant. One hundred automatic trials adjust five of them to lab data.</p>
+<div class="tools-row"><button id="was" aria-pressed="false">Default parameters</button><button id="is" aria-pressed="true">After calibration</button></div>
+<ul class="key"><li><i style="color:color-mix(in srgb, var(--ink) 35%, transparent);border-top-width:6px"></i>Measured in the lab</li><li><i style="color:var(--model)"></i>AM2</li></ul>
+<svg id="cal" role="img" aria-label="Measured biogas and the AM2 model, before and after calibration"></svg>
+<div class="figures"><div><strong id="rmse">–</strong><span>typical error, litres per day</span></div></div>
+<p>Calibration cuts the error to about a quarter and recovers the rising trend, though not the swings. The fit uses all 164 days, so it describes this experiment and does not show how well AM2 would predict the next one.</p><pre tabindex="0"><code>model = openad.AM2Model()
+model.load_data_from_dataframe(data, S1in_col=&quot;SCODin&quot;,
+    S1out_col=&quot;SCODout&quot;, S2out_col=&quot;VFAout&quot;, Q_col=&quot;Biogas&quot;)
+best = openad.AM2Calibrator(model).calibrate(
+    params_to_tune=[&quot;m1&quot;, &quot;K1&quot;, &quot;m2&quot;, &quot;Ki&quot;, &quot;K2&quot;], n_trials=100)</code></pre></div>
+<div role="tabpanel" id="p-e" aria-labelledby="t-e"><p>A predictive controller asks for as much biogas as possible while the feed strength swings up and down. It looks ten days ahead at every step.</p>
+<svg id="mpc" role="img" aria-label="Feed rate chosen by the predictive controller, and the resulting volatile acids"></svg>
+<p>Nobody told it to be patient. It raises the feed gradually because the microbes need time to grow, and the acids stay below 2 mmol/L throughout.</p><pre tabindex="0"><code>controller = openad.AM2MPC(openad.AM2Parameters())
+controller.setup_controller(sampling_time=1.0, horizon=10,
+    objective_type=&quot;maximize_biogas&quot;, D_max=0.5)
+feed, state = controller.run_step(S1in_val=15.0, pH_val=7.0)</code></pre></div>
+<p class="warn" id="oops"></p>
+</section>
+<div class="text">
+<h2>Which model, when?</h2>
+<ul>
+<li><b>ADM1</b> to understand a process, or to test ideas before trying them on a plant.</li>
+<li><b>AM2</b> to design a controller or run thousands of scenarios.</li>
+<li><b>A Gaussian process</b> when data are scarce and you need to know how sure the answer is.</li>
+<li><b>An LSTM</b> when you have long, regular records. Test it on later days than it was trained on.</li>
+</ul>
+<h2>Start here</h2>
+<p>The library is free under the MIT licence. The notebooks run in a browser, with nothing to install.</p>
+<div class="tools-row"><a class="button" href="https://github.com/benmola/OpenAD-lib">Get it on GitHub</a></div>
+<ul>
+<li><a href="https://colab.research.google.com/github/benmola/OpenAD-lib/blob/main/notebooks/01_ADM1_Tutorial_Updated.ipynb">ADM1 simulation</a></li>
+<li><a href="https://colab.research.google.com/github/benmola/OpenAD-lib/blob/main/notebooks/02_AM2_Modelling_Updated.ipynb">AM2 simulation and calibration</a></li>
+<li><a href="https://colab.research.google.com/github/benmola/OpenAD-lib/blob/main/notebooks/04_MTGP_Prediction_Updated.ipynb">Multi-task Gaussian process</a></li>
+<li><a href="https://colab.research.google.com/github/benmola/OpenAD-lib/blob/main/notebooks/05_MPC_Control_Updated.ipynb">Predictive control</a></li>
+</ul>
+<div class="takeaway"><p>Good digestion models already exist. What was missing is a way to use them together.</p></div>
+<div class="source"><p><b>Paper:</b> B. Dekhici, R. Murali and M. Short, <a href="https://doi.org/10.69997/sct.190606">OpenAD-lib: Open-Source Framework for Uncertainty-Aware Anaerobic Digestion Digital Twins</a>, 2026.</p>
+<p>Figures made with version 0.2.0 and its sample data.</p>
+<p class="next">Next: <a href="gaussian-process.html">What a Gaussian process knows, and doesn’t</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/openad.js"></script>
+<script src="../src/js/tabs.js"></script>
+</body>
+</html>

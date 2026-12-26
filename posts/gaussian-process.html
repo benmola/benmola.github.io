@@ -83,10 +83,10 @@
 <div class="takeaway"><p>A prediction without its uncertainty is half an answer. And a good score only counts for the question it was tested on.</p></div>
 <details class="maths"><summary>Show the maths</summary>
 <p>Two days a and b are assumed to be related by a kernel, here the squared exponential, where ℓ is the reach on the slider:</p>
-<p class="eq">k(a, b) = σ² exp( −(a − b)² / 2ℓ² )</p>
+<p class="eq">k(a, b) = σ<sup>2</sup> exp( −(a − b)<sup>2</sup> / 2ℓ<sup>2</sup> )</p>
 <p>Given measurements <b>y</b> at days X with noise variance σₙ², the prediction at a new day x is a normal distribution with</p>
-<p class="eq">mean = k(x, X) [ K + σₙ² I ]⁻¹ y</p>
-<p class="eq">variance = k(x, x) − k(x, X) [ K + σₙ² I ]⁻¹ k(X, x)</p>
+<p class="eq">mean = k(x, X) [ K + σ<sub>n</sub><sup>2</sup> I ]<sup>−1</sup> y</p>
+<p class="eq">variance = k(x, x) − k(x, X) [ K + σ<sub>n</sub><sup>2</sup> I ]<sup>−1</sup> k(X, x)</p>
 <p>The variance does not contain y. How sure the model is depends on where you measured, not on what you found. The demo fixes σ = 0.7 and σₙ = 0.15 litres per day and subtracts the average first. In practice these values and ℓ are learned from the data. For several outputs, the kernel is multiplied by a matrix describing how the outputs move together.</p>
 </details>
 <div class="source"><p><b>Paper:</b> B. Dekhici and M. Short, <a href="https://doi.org/10.69997/sct.121877">Data-Driven Modelling of Biogas Production Using Multi-Task Gaussian Processes</a>, 2025.</p>

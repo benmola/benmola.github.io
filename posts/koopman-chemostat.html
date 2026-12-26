@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Koopman view of a bioreactor | Benaissa Dekhici</title>
+<meta name="description" content="Manifolds, eigenfunctions, forecasting and predictive control of the chemostat, with interactive figures and videos. For researchers in Koopman methods, bioprocess control and anaerobic digestion.">
+<link rel="canonical" href="https://benmola.github.io/posts/koopman-chemostat.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Koopman view of a bioreactor">
+<meta property="og:description" content="Manifolds, eigenfunctions, forecasting and predictive control of the chemostat, with interactive figures and videos. For researchers in Koopman methods, bioprocess control and anaerobic digestion.">
+<meta property="og:url" content="https://benmola.github.io/posts/koopman-chemostat.html">
+<meta property="og:image" content="https://benmola.github.io/media/manifold.jpg">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Koopman view of a bioreactor", "url": "https://benmola.github.io/posts/koopman-chemostat.html", "learningResourceType": "Interactive article", "educationalLevel": "Postgraduate", "inLanguage": "en", "datePublished": "2026-12-26", "author": {"@type": "Person", "name": "Benaissa Dekhici", "url": "https://benmola.github.io/"}, "about": ["Koopman operator", "Extended dynamic mode decomposition", "Chemostat", "Anaerobic digestion", "Model predictive control"], "isBasedOn": ["https://doi.org/10.1109/ICCAD52417.2021.9638749", "https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>The Koopman view of a bioreactor</h1><p class="lead">A chemostat is nonlinear, yet part of it is exactly linear. Finding that part explains its geometry, and gives a model you can forecast and control with.</p><p class="by">Benaissa Dekhici, December 2026. Fifteen-minute read, for researchers.</p></div></header>
+<div class="text">
+<p>The chemostat is the simplest serious bioreactor: one substrate S, one population of microbes X, and a dilution rate D that feeds and flushes the vessel.</p>
+<div class="eq-row">Ṡ = D (S<sub>in</sub> − S) − μ(S) X<br>Ẋ = (μ(S) − D) X</div>
+<p>The growth rate μ(S) makes it nonlinear. Koopman’s idea, from 1931, is to stop following the state and follow functions of it instead. The operator that moves those functions forward in time is linear, whatever the system. The special functions are its eigenfunctions, which simply grow or decay:</p>
+<div class="eq-row">ψ(x(t)) = e<sup>λt</sup> ψ(x(0))</div>
+<h2>One eigenfunction is free</h2>
+<p>Add the two equations. The growth term cancels, and for constant D</p>
+<div class="eq-row">ψ<sub>1</sub> = S + X − S<sub>in</sub>,&nbsp;&nbsp; ψ̇<sub>1</sub> = −D ψ<sub>1</sub></div>
+<p>This is an exact Koopman eigenfunction with eigenvalue −D. It holds for Monod, Haldane or any other growth law, because μ has disappeared. Its zero set, the line S + X = Sᵢₙ, is the invariant manifold that much of the chemostat control literature assumes the system starts on.</p>
+<p>The second eigenvalue comes from linearising at the equilibrium (S*, X*), and here the kinetics do matter:</p>
+<div class="eq-row">λ<sub>1</sub> = −D,&nbsp;&nbsp; λ<sub>2</sub> = −μ′(S*) X*</div>
+</div>
+<figure class="film"><video src="../media/manifold.mp4" poster="../media/manifold.jpg" muted loop playsinline controls preload="none" aria-label="Nine hundred starting points moving through the state space at two feed rates"></video><figcaption>Nine hundred starting points, two feed rates. On the left λ₂ is the slower rate, so points drop onto S + X = Sᵢₙ and creep along it. On the right −D is slower, and the slow path is a different, steep curve.</figcaption></figure>
+<div class="text">
+<p>So the line S + X = Sᵢₙ is always invariant, but it is the <i>slow</i> manifold only at high feed rates. With the parameters used here the two rates cross near D = 0.39. Below that, a model reduced to the line would throw away the slow part and keep the fast one.</p>
+<p>The second eigenfunction has no such simple formula, but it can be computed. On its surface, every curved trajectory decays along a straight line on a log scale.</p>
+</div>
+<figure class="film"><video src="../media/lift.mp4" poster="../media/lift.jpg" muted loop playsinline controls preload="none" aria-label="Trajectories of the chemostat lifted onto the surface of the second Koopman eigenfunction"></video><figcaption>The eigenfunction ψ₂ at D = 0.45, computed by following each starting point forward in time. Dotted: the paths in the state space. Solid: the same paths lifted onto ψ₂. Right: all of them decay at λ₂ = −0.1375 per day.</figcaption></figure>
+<section class="demo" aria-labelledby="dh">
+<h2 id="dh">Work with it</h2>
+<div class="tabs" role="tablist" aria-label="Koopman demonstrations"><button role="tab" id="t-m" aria-controls="p-m">Manifold</button><button role="tab" id="t-f" aria-controls="p-f">Forecast</button><button role="tab" id="t-c" aria-controls="p-c">Control</button><button role="tab" id="t-d" aria-controls="p-d">Digester</button></div>
+<div role="tabpanel" id="p-m" aria-labelledby="t-m"><p>Move the feed rate and watch the slow direction change. Click the picture to start a trajectory there.</p>
+<label class="slide" for="mD">Feed rate D: <output id="mDv" for="mD"></output><input type="range" id="mD" min="0.1" max="0.5" step="0.01" value="0.45"></label>
+<p class="say" id="rates" role="status"></p>
+<div class="pair"><canvas id="phase" role="img" aria-label="State space of the chemostat, with moving points, the invariant line and the slow direction" style="cursor:crosshair"></canvas><svg id="straight" role="img" aria-label="The chosen trajectory in time, and the eigenfunction S plus X minus S in on a log scale"></svg></div>
+<ul class="key"><li><i style="color:var(--point)"></i>S + X = Sᵢₙ, and ψ₁</li><li><i style="color:var(--model)"></i>Slow direction when it is not the line; S on the right</li><li><i style="color:var(--ink)"></i>Your trajectory; X on the right</li></ul>
+<div class="tools-row"><button id="again">Scatter the points again</button></div></div>
+<div role="tabpanel" id="p-f" aria-labelledby="t-f"><p>A finite Koopman model (EDMD) with 20 radial basis functions, learned from 200 simulated trajectories. It predicts 30 days from the first point alone. The rival is the usual approach, linearising the equations at the starting point.</p>
+<div class="sliders"><label class="slide" for="S0">Starting substrate: <output id="S0v" for="S0"></output> mg/L<input type="range" id="S0" min="1" max="20" step="1" value="15"></label><label class="slide" for="X0">Starting biomass: <output id="X0v" for="X0"></output> mg/L<input type="range" id="X0" min="1" max="15" step="1" value="7"></label></div>
+<div class="tools-row"><button class="go" id="newfeed">New random feed signal</button></div>
+<p class="warn" id="range" role="status"></p>
+<div class="figures"><div><strong id="ek">–</strong><span>error, Koopman model</span></div><div><strong id="el">–</strong><span>error, linearised at the start</span></div></div>
+<ul class="key"><li><i style="color:color-mix(in srgb, var(--ink) 35%, transparent);border-top-width:6px"></i>True chemostat</li><li><i style="color:var(--model)"></i>Koopman model</li><li><i style="border-top:3px dashed var(--point)"></i>Linearised, until it leaves the plot</li></ul>
+<svg id="forecast" role="img" aria-label="Thirty-day forecasts of substrate and biomass"></svg></div>
+<div role="tabpanel" id="p-c" aria-labelledby="t-c"><p>Predictive control with only S measured. The Koopman model lifts the last two measurements and the last input, looks one day ahead, and solves a small quadratic problem ten times a day. The feed must stay between 0.01 and 0.5 per day.</p>
+<label class="slide" for="ref">Target substrate: <output id="refv" for="ref"></output><input type="range" id="ref" min="2" max="14" step="1" value="6"></label>
+<div class="tools-row"><button id="useK" aria-pressed="true">Koopman model</button><button id="useL" aria-pressed="false">Linearised once, at the start</button><button id="stop" aria-pressed="false">Pause</button></div>
+<div class="figures"><div><strong id="now">–</strong><span>substrate now, mg/L</span></div><div><strong id="miss">–</strong><span>distance from target</span></div></div>
+<ul class="key"><li><i style="color:var(--ink)"></i>Real reactor</li><li><i style="color:var(--model)"></i>Prediction, one day ahead</li><li><i style="border-top:3px dashed var(--point)"></i>Target</li></ul>
+<svg id="control" role="img" aria-label="Closed-loop control of substrate, with the feed rate chosen by the controller"></svg>
+<p>The linearised controller is even given X, which the Koopman one never sees. It still settles in the wrong place. Linearising again at every step would fix that, but needs the equations and the full state.</p></div>
+<div role="tabpanel" id="p-d" aria-labelledby="t-d"><p>Anaerobic digestion has the same skeleton. In the AM2 model, two combinations of the four states lose their kinetics and obey Ż = −D Z:</p>
+<div class="eq-row">Z<sub>1</sub> = S<sub>1</sub> + k<sub>1</sub>X<sub>1</sub> − S<sub>1in</sub>,&nbsp;&nbsp; Z<sub>2</sub> = S<sub>2</sub> + k<sub>3</sub>X<sub>2</sub> − k<sub>2</sub>X<sub>1</sub> − S<sub>2in</sub></div>
+<p>The feed steps from 0.4 to 0.3 to 0.2 at the dotted lines.</p>
+<label class="slide" for="alpha">Share of microbes that leave with the liquid, α: <output id="alphaV" for="alpha"></output><input type="range" id="alpha" min="0.5" max="1" step="0.05" value="1"></label>
+<p class="say" id="alphaSay" role="status"></p>
+<ul class="key"><li><i style="color:var(--ink)"></i>Soluble COD; Z₁</li><li><i style="color:var(--model)"></i>Volatile acids</li><li><i style="color:var(--point)"></i>Z₂</li></ul>
+<svg id="am2" role="img" aria-label="Measured digester states, and two hidden combinations that decay as straight lines on a log scale"></svg></div>
+</section>
+<div class="text">
+<h2>From operator to algorithm</h2>
+<p>The operator is infinite-dimensional, so in practice we approximate it. Extended dynamic mode decomposition (EDMD) picks a set of functions φ, lifts the data through them, and fits one linear step by least squares:</p>
+<div class="eq-row">φ(x<sub>k+1</sub>) ≈ A φ(x<sub>k</sub>) + B u<sub>k</sub>,&nbsp;&nbsp; x̂<sub>k</sub> = C φ(x<sub>k</sub>)</div>
+<p>In the <a href="https://doi.org/10.1109/ICCAD52417.2021.9638749">2021 paper</a> the lift uses S, X and radial basis functions. In the <a href="https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf">2023 paper</a> biomass is not measured, so the lift uses S now, S one step ago and the last input, with 60 basis functions. That model’s average forecast error was 11.7% over 30 days and 100 starting points, starting off the invariant line. Local linearisation failed completely on the same test.</p>
+<p>For control, the gain is practical. The model is linear, so predictive control becomes a convex quadratic problem, whose size depends on the horizon and not on the number of lifted states. A nonlinear plant gets a linear controller’s speed.</p>
+</div>
+<figure class="film"><video src="../media/control.mp4" poster="../media/control.jpg" muted loop playsinline controls preload="none" aria-label="Koopman predictive control of substrate through three targets"></video><figcaption>The controller moves the reactor through three targets while keeping the feed inside its limits. The short blue line is what the linear model expects over the next day.</figcaption></figure>
+<div class="text">
+<h2>What it does not solve</h2>
+<ul>
+<li><b>The input enters the wrong way.</b> With a varying feed, ψ̇₁ = −D(t) ψ₁: the input multiplies the state. No finite model of the form Aφ + Bu can reproduce that exactly. It is a useful compromise, and bilinear Koopman models are a natural next step.</li>
+<li><b>The dictionary matters.</b> I refitted the forecasting model for this page with 20 random sets of centres. Most gave errors near 6%, a few reached 20 to 26%, and 2 of the 20 were unstable. Check the eigenvalues of A before trusting a fit.</li>
+<li><b>There is a small offset.</b> The controller settles within about 0.2 mg/L of the target, not exactly on it. Integral action or a disturbance estimate would remove that.</li>
+<li><b>All of this is simulation.</b> The step to a real digester brings noise, slow sampling and drifting biology.</li>
+</ul>
+<div class="takeaway"><p>Look for the combinations in which the kinetics cancel. They are exact, they cost nothing, and they tell you what the data must teach you and what it need not.</p></div>
+<details class="maths"><summary>Show the derivation of both eigenvalues</summary>
+<p>At the equilibrium μ(S*) = D and X* = Sᵢₙ − S*. The Jacobian is</p>
+<p class="eq">J = [ −D − μ′X*&nbsp;&nbsp; −D ;&nbsp;&nbsp; μ′X*&nbsp;&nbsp; 0 ]</p>
+<p>Its trace is −D − μ′X* and its determinant is D μ′X*, so the eigenvalues are −D and −μ′X*. The eigenvector of −μ′X* is (1, −1), along S + X = Sᵢₙ. The eigenvector of −D is (1, −μ′X*/D), the steep direction.</p>
+<p>With Monod growth, μₘₐₓ = 0.6 per day, K = 3 mg/L and Sᵢₙ = 20 mg/L, the two are equal near D = 0.39 per day. Washout occurs above μ(Sᵢₙ) = 0.52 per day.</p>
+<p>For ψ₂, let w be the left eigenvector of J for λ₂. When λ₂ is the slower rate, as at D = 0.45,</p>
+<p class="eq">ψ<sub>2</sub>(x) = lim<sub>t→∞</sub> e<sup>−λ<sub>2</sub>t</sup> w·(x(t) − x*)</p>
+<p>which is how the surface in the video was computed. Products such as ψ₁ᵃψ₂ᵇ are eigenfunctions too, with eigenvalue aλ₁ + bλ₂.</p>
+<p>The demos use the published parameters, with 400 steps per training trajectory. The control demo applies a small ridge term and scales the centres of the input to its range.</p>
+</details>
+<div class="source cite"><h2>Cite this work</h2><pre id="bib" tabindex="0">@article{dekhici2023koopman,
+  author  = {Dekhici, Benaissa and Benyahia, Boumediene and Cherki, Brahim},
+  title   = {Data-Driven Control of the Chemostat Using the {Koopman} Operator Theory},
+  journal = {U.P.B. Scientific Bulletin, Series C},
+  volume  = {85},
+  number  = {2},
+  pages   = {137--150},
+  year    = {2023}
+}
+
+@inproceedings{dekhici2021forecast,
+  author    = {Dekhici, Benaissa and Benyahia, Boumediene and Cherki, Brahim},
+  title     = {Forecast of chemostat dynamics using data-driven approach},
+  booktitle = {International Conference on Control, Automation and Diagnosis (ICCAD)},
+  year      = {2021},
+  doi       = {10.1109/ICCAD52417.2021.9638749}
+}</pre><div class="tools-row"><button data-copy="bib">Copy BibTeX</button></div>
+<p><b>Code:</b> <a href="https://github.com/benmola/Forecast-of-chemostat-dynamics-using-data-driven-approach">forecasting in MATLAB</a>. <b>Thesis:</b> <a href="https://doi.org/10.13140/RG.2.2.27352.26883">Data-driven modeling, order reduction and control of anaerobic digestion processes</a>.</p>
+<p><b>Background:</b> M. Korda and I. Mezić, <a href="https://doi.org/10.1016/j.automatica.2018.03.046">Linear predictors for nonlinear dynamical systems: Koopman operator meets model predictive control</a>, Automatica, 2018.</p>
+<p class="next">Next: <a href="dmdc-am2.html">Teaching a linear model to feed a digester</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/koopman.js"></script>
+<script src="../src/js/tabs.js"></script>
+</body>
+</html>

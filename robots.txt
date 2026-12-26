@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://benmola.github.io/sitemap.xml

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching a linear model to feed a digester | Benaissa Dekhici</title>
+<meta name="description" content="Feed a digester and a one-line model of it side by side. An interactive guide to dynamic mode decomposition with control, and to where it fails.">
+<link rel="canonical" href="https://benmola.github.io/posts/dmdc-am2.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teaching a linear model to feed a digester">
+<meta property="og:description" content="Feed a digester and a one-line model of it side by side. An interactive guide to dynamic mode decomposition with control, and to where it fails.">
+<meta property="og:url" content="https://benmola.github.io/posts/dmdc-am2.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>Teaching a linear model to feed a digester</h1><p class="lead">Four nonlinear equations, replaced by one matrix and one vector learned from data. Feed both and see when the shortcut holds.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<div class="text">
+<p>AM2 is the working model of anaerobic digestion for control: two groups of microbes, two foods, four nonlinear equations. Controllers would still rather have something simpler, a rule that takes today’s state and today’s feed and gives tomorrow’s state.</p>
+<div class="eq-row">x<sub>k+1</sub> = A x<sub>k</sub> + B u<sub>k</sub></div>
+<p>Dynamic mode decomposition with control (DMDc) learns A and B directly from data. No microbiology goes in. The control u matters: without it, the method blames the plant for changes that the operator made.</p>
+</div>
+<section class="demo" aria-labelledby="d1h">
+<h2 id="d1h">You run the feed pump</h2>
+<p>Set the feed rate for each 40-day period. The grey line is the full AM2 model. The blue line is the linear model from my paper, trained once on the schedule 0.4, 0.3, 0.2.</p>
+<div class="tools-row"><button id="train">Training schedule</button><button id="fresh">A schedule it never saw</button><button id="wash">Feed too fast</button><button id="blind" aria-pressed="false">Hide the feed from the model</button></div>
+<div class="sliders"><label class="slide" for="d1">Days 0 to 40: <output id="d1v" for="d1"></output><input type="range" id="d1" min="0.05" max="0.5" step="0.01" value="0.4"></label><label class="slide" for="d2">Days 40 to 80: <output id="d2v" for="d2"></output><input type="range" id="d2" min="0.05" max="0.5" step="0.01" value="0.3"></label><label class="slide" for="d3">Days 80 to 120: <output id="d3v" for="d3"></output><input type="range" id="d3" min="0.05" max="0.5" step="0.01" value="0.2"></label></div>
+<p class="say" id="say" role="status"></p>
+<ul class="key"><li><i style="color:color-mix(in srgb, var(--ink) 35%, transparent);border-top-width:6px"></i>AM2, nonlinear</li><li><i style="color:var(--model)"></i>DMDc, linear</li></ul>
+<svg id="am2" role="img" aria-label="Four digester quantities over 120 days, from the full AM2 model and the linear DMDc model, with the feed rate below"></svg>
+<div class="figures" id="scores"></div>
+</section>
+<div class="text">
+<h2>What to try</h2>
+<ul>
+<li><b>Reverse the schedule.</b> The model was trained on feed going down. Send it up instead. It still follows, because it learned a rule rather than a curve.</li>
+<li><b>Feed too fast.</b> At 0.45 per day the real methane-forming microbes cannot grow as fast as they are flushed out, and the digester dies. The linear model never saw a washout, so it reports a healthy plant. This is the most important button on the page.</li>
+<li><b>Hide the feed.</b> The same method, the same data, but no u. The fit gets worse even on the training schedule.</li>
+</ul>
+<h2>Reading A and B</h2>
+<p>B says how each quantity responds to the feed on the next day. Its largest entry belongs to the volatile acids, followed by soluble COD, and both microbe entries are negative: more feed brings in food and flushes microbes out. That is what the biology says too, and the method was never told.</p>
+<p>Treat such readings with care. One feeding schedule cannot separate every effect, so individual entries of A are not reaction rates.</p>
+<h2>When to use it</h2>
+<p>DMDc is quick, needs only measurements, and gives a model that standard linear controllers accept. It suits a plant kept inside a known operating range. If the range is wide, or washout is a real risk, the linear rule needs help: a lifted state, as in <a href="koopman-chemostat.html">Koopman methods</a>, or the mechanistic model itself.</p>
+<div class="takeaway"><p>A data-driven model knows the range it has seen. It will not tell you when you have left it.</p></div>
+<details class="maths"><summary>Show the maths</summary>
+<p>Collect daily states in X, the same states one day later in X′, and the feed rates in Υ. Stack the states and inputs:</p>
+<p class="eq">X′ ≈ A X + B Υ = [A B] Ω,&nbsp;&nbsp; Ω = [X ; Υ]</p>
+<p>With the singular value decomposition Ω = U Σ Vᵀ, the least-squares answer is</p>
+<p class="eq">[A B] = X′ V Σ<sup>−1</sup> U<sup>T</sup></p>
+<p>With only four states no truncation is needed. For larger models, the same step is followed by a projection onto the leading patterns, as in <a href="adm1-seven-states.html">the ADM1 example</a>.</p>
+<p>The demo runs AM2 with the parameters in the paper’s code and predicts all 120 days from the first day only.</p>
+</details>
+<div class="source"><p><b>Paper:</b> B. Dekhici, B. Benyahia and B. Cherki, <a href="https://hal.science/hal-03696038">Dynamic Mode Decomposition with Control for Data-driven Modeling of Anaerobic Digestion Process</a>, CARI 2022.</p>
+<p><b>Code and data:</b> <a href="https://github.com/benmola/Data-driven-modeling-of-the-AM2-model-using-DMDc">on GitHub</a>.</p>
+<p class="next">Next: <a href="koopman-chemostat.html">The Koopman view of a bioreactor</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/dmdc.js"></script>
+</body>
+</html>

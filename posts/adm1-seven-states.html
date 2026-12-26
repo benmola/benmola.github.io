@@ -56,9 +56,9 @@
 <p>Put the daily snapshots in a matrix X, and the same snapshots one day later in X′. Look for a matrix A that steps every day forward:</p>
 <p class="eq">X′ ≈ A X</p>
 <p>Take the singular value decomposition of X and keep the r largest components:</p>
-<p class="eq">X ≈ Uᵣ Σᵣ Vᵣᵀ</p>
+<p class="eq">X ≈ U<sub>r</sub> Σ<sub>r</sub> V<sub>r</sub><sup>T</sup></p>
 <p>Project A onto them. The result is only r by r:</p>
-<p class="eq">Ã = Uᵣᵀ X′ Vᵣ Σᵣ⁻¹</p>
+<p class="eq">Ã = U<sub>r</sub><sup>T</sup> X′ V<sub>r</sub> Σ<sub>r</sub><sup>−1</sup></p>
 <p>Its eigenvalues give the growth or decay of each pattern, and its eigenvectors give the patterns themselves, called modes. Dividing by Σᵣ is where trouble starts: beyond about 12 components the singular values here are almost zero, so dividing by them magnifies noise.</p>
 <p>The demo uses days 1 to 179, runs each small model forward from day 1 only, and measures the error of each quantity against its own range.</p>
 </details>
