@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Gaussian process knows, and doesn’t | Benaissa Dekhici</title>
+<meta name="description" content="Click to measure a real digester and watch a Gaussian process become more certain. Then see why filling gaps is not forecasting.">
+<link rel="canonical" href="https://benmola.github.io/posts/gaussian-process.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a Gaussian process knows, and doesn’t">
+<meta property="og:description" content="Click to measure a real digester and watch a Gaussian process become more certain. Then see why filling gaps is not forecasting.">
+<meta property="og:url" content="https://benmola.github.io/posts/gaussian-process.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>What a Gaussian process knows, and doesn’t</h1><p class="lead">Choose where to measure a real digester, and watch the model become more certain.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<div class="text">
+<p>Measuring a digester is slow and costly, so there are always days nobody sampled. A model can fill them in. The useful question is not only “what was the gas output on day 60?” but “how sure are you?”</p>
+<p>A Gaussian process answers both. It draws a best guess through your measurements, and a band around it that is narrow where you have data and wide where you do not.</p>
+</div>
+<section class="demo" aria-labelledby="d1">
+<h2 id="d1">Try it on a real digester</h2>
+<p>These are lab results from a 164-day experiment. You start with four measurements. Click any day to take another, or let the model choose.</p>
+<svg id="gp" class="click" tabindex="0" role="img" aria-label="Predicted biogas over 164 days with a 95% band. Use the arrow keys to pick a day and Enter to measure it."></svg>
+<ul class="key"><li><i class="dot"></i>Measured</li><li><i style="color:var(--model)"></i>Best guess</li><li><i class="band"></i>95% band</li><li><i style="border-top:2px dotted var(--ink)"></i>What really happened, when shown</li></ul>
+<div class="tools-row"><button class="go" id="ask">Let the model choose a day</button><button id="reveal" aria-pressed="false">Show what really happened</button><button id="again">Start again</button></div>
+<p class="say" id="say" role="status"></p>
+<div class="figures"><div><strong id="count">4</strong><span>measurements</span></div><div><strong id="error">–</strong><span>typical error, litres per day</span></div><div><strong id="widest">–</strong><span>widest 95% band</span></div></div>
+<label class="slide" for="reach">How far one measurement reaches: <output id="reachValue" for="reach">7 days</output><input type="range" id="reach" min="1" max="30" value="7"></label>
+</section>
+<div class="text">
+<h2>What to notice</h2>
+<ul>
+<li><b>Uncertainty is about where you looked.</b> The band pinches at each measurement and swells between them. It widens after day 108 because nothing has been measured there yet.</li>
+<li><b>The model knows what to ask.</b> Letting it pick its least certain day spreads the samples out and cuts the error faster than picking days at random. This idea sits behind Bayesian optimisation and smart experiment design.</li>
+<li><b>One assumption does most of the work.</b> The slider sets how quickly neighbouring days stop resembling each other. Too short, and the model learns nothing between samples. Too long, and it becomes smooth, confident and wrong.</li>
+</ul>
+<h2>What it does not know</h2>
+<p>Now a fairer test. Both settings below use 82 of the 164 days. In the first, the model sees every other day. In the second, it sees the first half and must predict the rest.</p>
+</div>
+<section class="demo" aria-labelledby="d2">
+<h2 id="d2">Filling gaps is not forecasting</h2>
+<div class="tools-row"><button id="fill" aria-pressed="true">Every other day</button><button id="ahead" aria-pressed="false">First half only</button></div>
+<svg id="split" role="img" aria-label="Prediction from 82 measurements, compared with what really happened"></svg>
+<div class="figures"><div><strong id="r2">–</strong><span>R² on the days it did not see</span></div></div>
+<p>R² is 1 for a perfect prediction and 0 for simply guessing the average. Below 0 is worse than guessing.</p>
+</section>
+<div class="text">
+<p>The same model, with the same amount of data, goes from very good to useless. Between samples it has neighbours on both sides. Beyond the last sample it drifts back to the average, because time alone says nothing about how the plant will be fed next month.</p>
+<p>So when someone shows you a high score, ask which days were held back. If they were scattered among the training days, the score measures gap filling. To claim a forecast, hold back the future.</p>
+<h2>Three outputs at once</h2>
+<p>The demos so far use one input, the day, and one output. In our paper, Michael Short and I gave the model what an operator knows: feeding rate, feed strength, organic load and pH as well as time. It then predicts three things together: soluble COD, volatile acids and biogas.</p>
+<p>That is a multi-task Gaussian process. Instead of three separate models, it learns a few hidden patterns and mixes them to make each output. In doing so it also learns how the outputs move together.</p>
+</div>
+<section class="demo" aria-labelledby="d3">
+<h2 id="d3">The model from the paper</h2>
+<p>This is real output from the paper’s code, run again for this page. Switch between the same two tests as before.</p>
+<div class="tools-row"><button id="mfill" aria-pressed="true">Every other day</button><button id="mahead" aria-pressed="false">First half only</button></div>
+<ul class="key"><li><i class="dot"></i>Used for training</li><li><i class="dot open"></i>Held back for testing</li><li><i style="color:var(--model)"></i>Prediction</li><li><i class="band"></i>95% band</li></ul>
+<svg id="multi" role="img" aria-label="Multi-task Gaussian process predictions of soluble COD, volatile acids and biogas over 164 days"></svg>
+<div class="figures" id="scores"></div>
+<p>The figures are R² on the days held back.</p>
+</section>
+<div class="text">
+<h2>Reading the result</h2>
+<ul>
+<li><b>It follows all three outputs through real changes in feeding.</b> The paper reported an R² of 0.91 for soluble COD, 0.94 for acids and 0.88 for biogas, ahead of the mechanistic AM2 model fitted to the same experiment.</li>
+<li><b>It found a link we would expect.</b> The model learned that acids and biogas tend to rise together here, with a correlation of about 0.6. That makes sense: acids are what the methane-forming microbes eat.</li>
+<li><b>These scores are for filling gaps.</b> The test days sat between training days. Asked to predict the second half from the first, the same model fails. The day is one of its inputs, so every later day is unfamiliar ground, and it falls back towards the average. Forecasting calls for a model built and tested for that job.</li>
+</ul>
+<p>AM2 fits this data less closely, but it can explain why the gas falls. Combining the two, so that the biology guides the model and the data corrects it, is where my work has gone since.</p>
+<div class="takeaway"><p>A prediction without its uncertainty is half an answer. And a good score only counts for the question it was tested on.</p></div>
+<details class="maths"><summary>Show the maths</summary>
+<p>Two days a and b are assumed to be related by a kernel, here the squared exponential, where ℓ is the reach on the slider:</p>
+<p class="eq">k(a, b) = σ² exp( −(a − b)² / 2ℓ² )</p>
+<p>Given measurements <b>y</b> at days X with noise variance σₙ², the prediction at a new day x is a normal distribution with</p>
+<p class="eq">mean = k(x, X) [ K + σₙ² I ]⁻¹ y</p>
+<p class="eq">variance = k(x, x) − k(x, X) [ K + σₙ² I ]⁻¹ k(X, x)</p>
+<p>The variance does not contain y. How sure the model is depends on where you measured, not on what you found. The demo fixes σ = 0.7 and σₙ = 0.15 litres per day and subtracts the average first. In practice these values and ℓ are learned from the data. For several outputs, the kernel is multiplied by a matrix describing how the outputs move together.</p>
+</details>
+<div class="source"><p><b>Paper:</b> B. Dekhici and M. Short, <a href="https://doi.org/10.69997/sct.121877">Data-Driven Modelling of Biogas Production Using Multi-Task Gaussian Processes</a>, 2025.</p>
+<p><b>Data:</b> from the experiment described in <a href="https://doi.org/10.1145/3680281">this 2024 paper</a>, as daily values in the open-source <a href="https://github.com/benmola/OpenAD-lib">OpenAD-lib</a>. Missing days were interpolated in the original study.</p>
+<p class="next">Next: <a href="adm1-seven-states.html">From 35 equations to 7</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/gp.js"></script>
+</body>
+</html>

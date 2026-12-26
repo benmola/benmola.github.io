@@ -14,6 +14,9 @@ data/linkedin.json       LinkedIn posts (added by hand, see below)
 data/repos.json          GitHub repositories (language and stars automatic)
 data/cv_data.json        CV data; its "activities" list feeds Talks and training
 cv/cv.html               Source of cv/CV.pdf: edit, then print to PDF from Chrome
+posts/                   Interactive explainers; each has a script in src/js/
+data/post-adm1.json      Results for the ADM1 post, made by scripts/make_adm1_post.py
+data/post-mtgp.json      Output of the ESCAPE 35 multi-task GP code, for the GP post
 pages/                   Redirects from the old page addresses
 scripts/update_data.py   Fetches publications, news and repository details
 scripts/build_site.py    Renders everything in data/ into index.html

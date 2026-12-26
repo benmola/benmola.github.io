@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From 35 equations to 7 | Benaissa Dekhici</title>
+<meta name="description" content="Shrink the standard anaerobic digestion model with a slider, and see when it breaks. An interactive guide to dynamic mode decomposition.">
+<link rel="canonical" href="https://benmola.github.io/posts/adm1-seven-states.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From 35 equations to 7">
+<meta property="og:description" content="Shrink the standard anaerobic digestion model with a slider, and see when it breaks. An interactive guide to dynamic mode decomposition.">
+<meta property="og:url" content="https://benmola.github.io/posts/adm1-seven-states.html">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../src/css/styles.css">
+<link rel="stylesheet" href="../src/css/post.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
+<main id="main">
+<article class="post">
+<header><div class="wrap"><h1>From 35 equations to 7</h1><p class="lead">The standard digestion model tracks 35 quantities. See how few you really need, and what happens when you use too many.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<div class="text">
+<p>The standard model of anaerobic digestion, ADM1, follows 35 quantities at once: sugars, acids, gases, dissolved ions and seven groups of microbes. That detail is its strength, and it is also why it is hard to use inside a controller, which must run the model again and again in real time.</p>
+<p>But those 35 quantities do not move independently. When acetate rises, its ion rises with it and the microbes that eat it follow. If most of the movement is shared, a much smaller model might do.</p>
+</div>
+<section class="demo" aria-labelledby="d1">
+<h2 id="d1">How small can you go?</h2>
+<p>This is the simulation from my paper: a digester settling down after a disturbed start. Move the slider to change the size of the reduced model.</p>
+<label class="slide" for="states">States in the small model: <output id="n" for="states">2</output><input type="range" id="states" min="1" max="20" value="2"></label>
+<p class="say" id="note" role="status"></p>
+<ul class="key"><li><i style="color:color-mix(in srgb, var(--ink) 35%, transparent);border-top-width:6px"></i>Full model, 35 states</li><li><i style="color:var(--model)"></i>Small model</li></ul>
+<svg id="panels" role="img" aria-label="Four quantities from the full model compared with the small model over 100 days"></svg>
+<div class="figures"><div><strong><span id="ok" style="font:inherit;color:inherit">–</span> of 35</strong><span>quantities followed to within 5% of their range</span></div></div>
+<ul class="boxes" id="boxes" aria-label="Which quantities the small model follows"></ul>
+</section>
+<div class="text">
+<h2>Three things this shows</h2>
+<ul>
+<li><b>Beware of “99% explained”.</b> A single state captures 99.8% of the variation in the raw data and follows none of the 35 quantities. The percentage is dominated by whatever has the biggest numbers. Check the quantities you care about, one by one.</li>
+<li><b>There is a sweet spot, not a magic number.</b> From about 6 to 11 states the results are close. I used 7.</li>
+<li><b>Bigger can be worse.</b> Past 11 states the result becomes erratic: 14 is excellent, 15 is poor. The extra states fit rounding noise, and because the model feeds its own output back in each day, small errors can grow.</li>
+</ul>
+<h2>How it works</h2>
+<p>The method is called dynamic mode decomposition. Record all 35 quantities every day. Find the few patterns that best describe how they move together. Then find one simple rule that turns today’s pattern into tomorrow’s. It never looks at the ADM1 equations, only at the data they produce.</p>
+<p>The 7 states are not 7 of the original quantities. Each is a blend of all 35, and the full set can be rebuilt from them at any time. That is how so little can follow so much.</p>
+<h2>What it cannot do</h2>
+<p>The small model learned from one simulated run, and it is linear while real digestion is not. Feed the plant very differently, or push it towards souring, and it has no experience to draw on. It is a fast stand-in near the conditions it was trained on, not a replacement for ADM1. That is why my later work added control inputs, and Koopman methods that cope better with nonlinear behaviour.</p>
+<div class="takeaway"><p>The right model is not the most detailed one. It is the smallest one that still follows what you need to control.</p></div>
+<details class="maths"><summary>Show the maths</summary>
+<p>Put the daily snapshots in a matrix X, and the same snapshots one day later in X′. Look for a matrix A that steps every day forward:</p>
+<p class="eq">X′ ≈ A X</p>
+<p>Take the singular value decomposition of X and keep the r largest components:</p>
+<p class="eq">X ≈ Uᵣ Σᵣ Vᵣᵀ</p>
+<p>Project A onto them. The result is only r by r:</p>
+<p class="eq">Ã = Uᵣᵀ X′ Vᵣ Σᵣ⁻¹</p>
+<p>Its eigenvalues give the growth or decay of each pattern, and its eigenvectors give the patterns themselves, called modes. Dividing by Σᵣ is where trouble starts: beyond about 12 components the singular values here are almost zero, so dividing by them magnifies noise.</p>
+<p>The demo uses days 1 to 179, runs each small model forward from day 1 only, and measures the error of each quantity against its own range.</p>
+</details>
+<div class="source"><p><b>Paper:</b> B. Dekhici, B. Benyahia and B. Cherki, <a href="https://hal.science/hal-02928872">Model order reduction using Dynamic Mode Decomposition: Application to the Anaerobic Digestion Model N.1 (ADM1)</a>, 2020.</p>
+<p><b>Data and code:</b> the original simulation and MATLAB code are <a href="https://github.com/benmola/Order-Reduction-of-ADM1-model-using-DMD-method-">on GitHub</a>. The demo repeats the method for 1 to 20 states.</p>
+<p class="next">Next: <a href="gaussian-process.html">What a Gaussian process knows, and doesn’t</a></p></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><h2>Questions or corrections?</h2><p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p><p class="links"><a href="../index.html">Home</a><a href="../index.html#publications">Publications</a><a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a><a href="https://github.com/benmola">GitHub</a></p></div></footer>
+<script src="../src/js/chart.js"></script>
+<script src="../src/js/adm1.js"></script>
+</body>
+</html>
