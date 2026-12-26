@@ -144,6 +144,7 @@ pre { margin: 0; padding: 26px 28px; overflow-x: auto; border-radius: 8px; backg
 .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 4vw, 56px); margin-top: 44px; }
 .posts a { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; padding-block: 24px; border-top: 1px solid #ffffff3d; color: inherit; text-decoration: none; }
 .posts svg { width: 100%; }
+.posts a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .posts h3 { font: 500 25px/1.15 var(--serif); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .15em; text-decoration-thickness: 2px; }
 .posts a:hover h3 { text-decoration-color: var(--maize); }
 .posts p { margin-top: 8px; color: var(--on-deep-soft); }
