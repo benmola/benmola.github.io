@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -74,6 +75,14 @@ def abstract(work):
     return " ".join(w for _, w in sorted((i, w) for w, places in index.items() for i in places))
 
 
+def europe_pmc(link):
+    """Some publishers withhold abstracts from OpenAlex; Europe PMC often has them."""
+    doi = link.split("doi.org/")[-1]
+    found = fetch("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query="
+                  + urllib.parse.quote(f'DOI:"{doi}"'))["resultList"]["result"]
+    return text(found[0].get("abstractText")) if found else ""
+
+
 def update_publications():
     data = read("publications.json")
     known = data["publications"]
@@ -101,10 +110,15 @@ def update_publications():
             "url": link,
         })
         added.append(title)
-    if added:
+    filled = 0
+    for p in known:
+        if not p["abstract"] and "doi.org/" in p["url"]:
+            p["abstract"] = europe_pmc(p["url"])
+            filled += bool(p["abstract"])
+    if added or filled:
         known.sort(key=lambda p: -int(p["year"]))
         write("publications.json", data)
-    return f"{len(added)} new: {added}" if added else "nothing new"
+    return f"{len(added)} new {added}, {filled} abstracts filled in"
 
 
 def update_news():
