@@ -1,0 +1,83 @@
+[
+    {
+        "name": "OpenAD-lib",
+        "title": "OpenAD-lib",
+        "group": "digestion",
+        "about": "Digital twins for anaerobic digestion: ADM1, AM2, machine-learning surrogates, calibration and predictive control in one Python library.",
+        "stars": 3,
+        "language": "Jupyter Notebook"
+    },
+    {
+        "name": "AI4AD-ADM1-Workshop",
+        "title": "AI4AD ADM1 workshop",
+        "group": "digestion",
+        "about": "Teaches ADM1 simulation to plant operators and researchers with no coding experience.",
+        "demo": "https://colab.research.google.com/github/benmola/AI4AD-ADM1-Workshop/blob/main/UI-Workshop.ipynb",
+        "stars": 4,
+        "language": "Jupyter Notebook"
+    },
+    {
+        "name": "Order-Reduction-of-ADM1-model-using-DMD-method-",
+        "title": "ADM1 order reduction",
+        "group": "digestion",
+        "about": "Shrinks ADM1 from 35 states to 7 with dynamic mode decomposition, so a controller can use it.",
+        "stars": 0,
+        "language": "MATLAB"
+    },
+    {
+        "name": "Data-driven-modeling-of-the-AM2-model-using-DMDc",
+        "title": "AM2 with DMDc",
+        "group": "digestion",
+        "about": "Equation-free, control-ready models of the AM2 digestion process.",
+        "stars": 2,
+        "language": "MATLAB"
+    },
+    {
+        "name": "Data-Driven-Control-Of-The-Chemostat",
+        "title": "Chemostat control",
+        "group": "digestion",
+        "about": "Data-driven control of a chemostat using Koopman operator theory.",
+        "stars": 0,
+        "language": null
+    },
+    {
+        "name": "Forecast-of-chemostat-dynamics-using-data-driven-approach",
+        "title": "Chemostat forecasting",
+        "group": "digestion",
+        "about": "Predicts nonlinear bioreactor dynamics with a linear Koopman model.",
+        "stars": 2,
+        "language": "MATLAB"
+    },
+    {
+        "name": "SBIH_Virtual_Bioreactor",
+        "title": "Reactor Control Challenge",
+        "group": "digestion",
+        "about": "An interactive museum exhibit: steer a virtual digester with a motion-sensing box, then hand over to AI.",
+        "stars": 0,
+        "language": "Python"
+    },
+    {
+        "name": "Quick-Step-by-Step-Tutorial-on-Bayesian-Optimisation-",
+        "title": "Bayesian optimisation tutorial",
+        "group": "other",
+        "about": "A short, step-by-step notebook.",
+        "stars": 0,
+        "language": "Jupyter Notebook"
+    },
+    {
+        "name": "ISOC",
+        "title": "Surrey ISOC app",
+        "group": "other",
+        "about": "A prayer-times app for the University of Surrey community, for web and Android.",
+        "stars": 1,
+        "language": "TypeScript"
+    },
+    {
+        "name": "PowerA_Xbox_One_Mod",
+        "title": "Pico gamepad host",
+        "group": "other",
+        "about": "Embedded firmware that lets a Raspberry Pi Pico read an Xbox controller.",
+        "stars": 1,
+        "language": "C"
+    }
+]

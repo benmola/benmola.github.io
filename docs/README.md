@@ -1,53 +1,66 @@
-# benmola.github.io - Personal Portfolio Website
+# benmola.github.io
 
-## Project Structure
+A static one-page site, served by GitHub Pages from the repository root.
 
 ```
-benmola.github.io/
-├── index.html              # Main landing page (kept at root for GitHub Pages)
-├── src/                    # Source files
-│   ├── css/               # Stylesheets
-│   │   └── styles.css     # Main stylesheet
-│   ├── components/        # Reusable HTML components
-│   │   └── sidebar.html   # Sidebar template
-│   └── js/                # JavaScript files
-├── pages/                  # Individual page files
-│   ├── publications.html
-│   ├── education.html
-│   ├── experience.html
-│   ├── projects.html
-│   └── skills.html
-├── data/                   # JSON data files
-│   ├── cv_data.json       # CV/resume data
-│   └── publications.json  # Publications list
-├── scripts/                # Python scripts
-│   ├── generate_cv.py             # Basic CV generator
-│   ├── tailored_cv_generator.py   # AI-powered tailored CV generator
-│   └── requirements.txt           # Python dependencies
-├── cv/                     # CV files
-│   ├── CV.tex             # LaTeX source
-│   └── CV.pdf             # Generated PDF
-├── images/                 # Image assets
-│   └── MyPhoto.png
-└── docs/                   # Documentation
-    └── README.md          # This file
+index.html               The page
+src/css/styles.css       Styles, light and dark
+src/js/am2.js            AM2 digestion model and feed controller
+src/js/digester.js       Draws and runs the hero digester
+src/js/site.js           Menu, section highlighting, publication filter
+data/publications.json   Publications (new ones added automatically)
+data/news.json           BiofuelAi news (automatic, do not edit)
+data/linkedin.json       LinkedIn posts (added by hand, see below)
+data/repos.json          GitHub repositories (language and stars automatic)
+data/cv_data.json        CV data; its "activities" list feeds Talks and training
+cv/cv.html               Source of cv/CV.pdf: edit, then print to PDF from Chrome
+pages/                   Redirects from the old page addresses
+scripts/update_data.py   Fetches publications, news and repository details
+scripts/build_site.py    Renders everything in data/ into index.html
 ```
+
+## What updates itself
+
+Every morning `.github/workflows/update_site.yml` runs both scripts and publishes
+any change. It also runs whenever a file in `data/` is pushed, so data can be
+edited directly on github.com. To run it by hand: Actions, Update site data, Run
+workflow.
+
+## Adding a LinkedIn post
+
+LinkedIn does not let websites read posts automatically. Copy the link to the post
+and add it to `data/linkedin.json`:
+
+```json
+[
+    {"date": "2026-12-18", "title": "What the post is about", "url": "https://www.linkedin.com/posts/..."}
+]
+```
+
+## Adding other things
+
+- A talk: `activities` in `data/cv_data.json`.
+- A repository: give it the topic `portfolio` on GitHub, or add it to `data/repos.json`.
+- A publication OpenAlex has missed: `data/publications.json`
+  (type: journal, conference, preprint or thesis).
+
+Preview with `python -m http.server` and open http://localhost:8000.
 
 ## Tailored CV Generator
 
-The `tailored_cv_generator.py` script creates customized CVs based on job descriptions.
+The `cv_generator.py` script creates customized CVs based on job descriptions.
 
 ### Usage
 
 ```bash
 # Using a job description file
-python scripts/tailored_cv_generator.py --job-description job_posting.txt
+python scripts/cv_generator.py --job-description job_posting.txt
 
 # Interactive mode
-python scripts/tailored_cv_generator.py --interactive
+python scripts/cv_generator.py --interactive
 
 # With options
-python scripts/tailored_cv_generator.py -j job.txt -o CV_for_company.tex --max-projects 3
+python scripts/cv_generator.py -j job.txt -o CV_for_company.tex --max-projects 3
 ```
 
 ### Features
@@ -79,7 +92,7 @@ Then visit `http://localhost:8000`
 ```bash
 cd scripts
 python generate_cv.py  # Basic CV
-python tailored_cv_generator.py -i  # Tailored CV with job matching
+python cv_generator.py -i  # Tailored CV with job matching
 ```
 
 ## Technologies

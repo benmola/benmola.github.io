@@ -186,8 +186,9 @@ class CVGenerator:
         social = personal['social']
         
         header += "\\extrainfo{\n"
-        header += f"    \\faEnvelope\\enspace\\href{{mailto:{contact['email_surrey']}}}{{{contact['email_surrey']}}} \\quad \n"
-        header += f"    \\faMobile\\enspace{contact['phone']} \\quad\n"
+        header += f"    \\faEnvelope\\enspace\\href{{mailto:{contact['email']}}}{{{contact['email']}}} \\quad \n"
+        if contact.get('phone'):
+            header += f"    \\faMobile\\enspace{contact['phone']} \\quad\n"
         header += f"    \\faGlobe\\enspace\\href{{{contact['website']}}}{{Webpage}} \\\\\n"
         header += f"    \\faGraduationCap\\enspace\\href{{{social['google_scholar']}}}{{Google Scholar}} \\quad\n"
         header += f"    \\faResearchgate\\enspace\\href{{{social['researchgate']}}}{{ResearchGate}} \\quad\n"

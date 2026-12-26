@@ -1,74 +1,43 @@
-name: Update Website and CV
+name: Update site data
 
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - 'Python/**'
-      - 'CV.tex'
-      - 'cv-data.json'
   schedule:
-    - cron: '0 0 * * *'  # Run daily at midnight
-  workflow_dispatch:      # Allow manual trigger
+    - cron: '23 5 * * *'   # every day at 05:23 UTC
+  workflow_dispatch:        # run by hand from the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/update_data.py'
+      - 'scripts/build_site.py'
+      - '.github/workflows/update_site.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update-site
 
 jobs:
-  build-and-deploy:
+  update:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-
-      - name: Install Python dependencies
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_data.py
+      - run: python3 scripts/build_site.py
+      - name: Commit and publish if anything changed
         run: |
-          cd Python
-          pip install -r requirements.txt
-
-      - name: Install LaTeX
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y texlive-latex-base texlive-fonts-recommended texlive-fonts-extra texlive-latex-extra
-
-      - name: Fetch Publications from Google Scholar
-        run: |
-          cd Python
-          python fetch_publications.py
-        continue-on-error: true  # Don't fail the workflow if Scholar is unavailable
-
-      - name: Generate HTML and CV
-        run: |
-          cd Python
-          python auto_update.py --force
-
-      - name: Move generated files to root
-        run: |
-          # Move HTML files if they were generated in Python dir
-          # (Based on analysis, they are generated in current working dir)
-          if ls Python/*.html 1> /dev/null 2>&1; then
-            mv Python/*.html .
-          fi
-          
-          # Move PDF if generated
-          if [ -f Python/CV.pdf ]; then
-            mv Python/CV.pdf .
-          fi
-          
-          # Move TeX if generated/updated
-          if [ -f Python/CV.tex ]; then
-            mv Python/CV.tex .
-          fi
-
-      - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "🤖 Auto-update Website, CV, and Publications [skip ci]"
-          file_pattern: "*.html CV.pdf CV.tex Python/publications_data.json"
+          git add index.html data
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update publications, news and repositories"
+          git pull --rebase
+          git push
+          # Pushes made by a workflow do not start a Pages build, so ask for one.
+          curl --fail --silent --show-error -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,122 +1,578 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benaissa Dekhici - Research & Engineering</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link href="src/css/styles.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benaissa Dekhici | AI and control for bioenergy</title>
+<meta name="description" content="Benaissa Dekhici is co-founder and Director of Product Development at BiofuelAi, winner of the £1 million Manchester Prize. Machine learning, physics-based modelling and control for biogas plants.">
+<link rel="canonical" href="https://benmola.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://benmola.github.io/">
+<meta property="og:title" content="Benaissa Dekhici">
+<meta property="og:description" content="Machine learning, physics-based modelling and control for biogas plants.">
+<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2f2a">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="src/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Benaissa Dekhici",
+  "url": "https://benmola.github.io/",
+  "image": "https://benmola.github.io/images/headshot.jpg",
+  "jobTitle": "Co-founder and Director of Product Development",
+  "worksFor": {"@type": "Organization", "name": "BiofuelAi", "url": "https://www.biofuelai.com/"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Tlemcen"},
+  "knowsAbout": ["Anaerobic digestion", "Machine learning", "Model predictive control", "Gaussian processes", "Digital twins"],
+  "sameAs": [
+    "https://github.com/benmola",
+    "https://www.linkedin.com/in/benaissa-dekhici",
+    "https://scholar.google.com/citations?user=ELEdK98AAAAJ",
+    "https://orcid.org/0000-0002-2660-1029",
+    "https://www.researchgate.net/profile/Benaissa-Dekhici",
+    "https://www.surrey.ac.uk/people/benaissa-dekhici"
+  ]
+}
+</script>
 </head>
-
 <body>
-    <div class="sidebar text-center">
-        <div class="avatar">
-            <img src="images/MyPhoto.png" alt="Benaissa Dekhici">
-        </div>
-        <h3>Benaissa Dekhici</h3>
-        <p class="text-muted">Researcher in Bioenergy & Data-Driven Innovations</p>
-        <div class="social-icons mb-3">
-            <a href="https://github.com/benmola" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/benaissa-dekhici" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://twitter.com/@BENMOLA10" target="_blank"><i class="fab fa-twitter"></i></a>
-            <a href="https://www.researchgate.net/profile/Benaissa-Dekhici" target="_blank"><i
-                    class="ai ai-researchgate"></i></a>
-            <a href="https://scholar.google.com/citations?user=ELEdK98AAAAJ" target="_blank"><i
-                    class="ai ai-google-scholar"></i></a>
-            <a href="https://orcid.org/0000-0002-2660-1029" target="_blank"><i class="ai ai-orcid"></i></a>
-        </div>
-        <div class="nav flex-column mb-3">
-            <a class="nav-link active" href="index.html">Home</a>
-            <a class="nav-link" href="pages/publications.html">Publications</a>
-            <a class="nav-link" href="pages/education.html">Education</a>
-            <a class="nav-link" href="pages/experience.html">Experience</a>
-            <a class="nav-link" href="pages/projects.html">Projects</a>
-            <a class="nav-link" href="pages/skills.html">Skills, Activities & Hobbies</a>
-        </div>
-        <div class="mt-3">
-            <a href="mailto:b.dekhici@surrey.ac.uk" class="text-muted d-block"><i class="fas fa-envelope"></i> Surrey
-                Email</a>
-            <a href="mailto:benaissa.dekhici@univ-tlemcen.dz" class="text-muted d-block"><i class="fas fa-envelope"></i>
-                UTL Email</a>
-            <a href="cv/CV.pdf" class="btn btn-download w-100"><i class="fas fa-file-download"></i> Download CV</a>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">Benaissa Dekhici</a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <div id="links">
+      <a href="#news">News</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#software">Software</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <img src="images/avatar.webp" width="128" height="128" alt="Benaissa Dekhici">
+      <h1>Benaissa Dekhici</h1>
+      <p class="lead">I take AI and control engineering from research papers to working products, mostly for the hard-to-predict biology that makes renewable gas.</p>
+      <p>Co-founder and Director of Product Development at <a href="https://www.biofuelai.com/">BiofuelAi</a>, a University of Surrey spinout, with a PhD in Automatics. I work hands-on across the models, the control algorithms and the software.</p>
+      <p class="actions">
+        <a class="button" href="#expertise">See what I do</a>
+        <a class="button quiet" href="cv/CV.pdf">Download CV</a>
+      </p>
     </div>
 
-    <div class="main-content">
-        <div class="container mt-5">
-            <h1 class="section-header">Welcome to My Portfolio</h1>
-            <div class="card mb-3 card-hover-effect">
-                <div class="card-body">
-                    <h4 class="card-title">About Me</h4>
-                    <p class="card-text">Welcome to my personal website! I am Benaissa Dekhici, a researcher in
-                        bioenergy and data-driven innovations. Explore my work, publications, experience, and skills
-                        using the navigation links.</p>
-                </div>
-            </div>
-
-            <section id="journey">
-                <h2 class="section-title">Professional Journey</h2>
-                <div class="card">
-                    <div class="card-body">
-                        <h4>PDRA in Bioenergy Process Optimisation and Control</h4>
-                        <h5>University of Surrey <span class="text-muted">· Feb 2024 - Present</span></h5>
-                        <p>I form part of a large multi-disciplinary
-                            team developing advanced optimisation under uncertainty to rapidly transform the
-                            bioenergy industry into a data-driven, digitalized Industry 4.0 sector, to accelerate and
-                            enhance its contributions to a Net-Zero UK. The role is linked to the UKRI Supergen
-                            Bioenergy Impact Hub. In particular, this role will focus on developing a framework and
-                            digitalization roadmap to help companies embrace digital decision-making tools for rapid
-                            impact in the design of experiments, real-time control, and model-based process
-                            optimization.</p>
-                    </div>
-                </div>
-                <div class="card mt-3">
-                    <div class="card-body">
-                        <span class="badge bg-success mb-2">New</span>
-                        <h4>Research Engineer & Senior Data Scientist</h4>
-                        <h5><a href="https://biofuelai.co.uk/biofuelai-wins-100000-manchester-prize/" target="_blank">BioFuelAI</a> (University Spin-out)
-                            <span class="text-muted">· 2024 - Present</span></h5>
-                        <p>Building a research platform applying physics-based and machine learning modelling to
-                            anaerobic digestion and biogas industry to guide decision-making for sustainable bioenergy.
-                            Developing ML models and LLM-based AI agents, cloud-deployed applications (Azure, AWS),
-                            and web-based interfaces for scientists to interact with ML models.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="research">
-                <h2 class="section-title">Research Interests</h2>
-                <div class="card">
-                    <div class="card-body">
-                        <p>My research focuses on data-driven modeling and optimization of bioenergy processes,
-                            particularly in
-                            anaerobic digestion and hydrothermal carbonization technologies.</p>
-                        <ul class="list-unstyled mt-3 mb-0">
-                            <li>📊 Data-Driven Approaches</li>
-                            <li>🔄 Model Order Reduction</li>
-                            <li>🌿 Anaerobic Digestion Processes</li>
-                            <li>⚙️ Control Systems</li>
-                            <li>🖥️ Programming (Python, MATLAB)</li>
-                            <li>🔌 Industrial Informatics</li>
-                            <li>🔋 Electrical Machines & Transformers</li>
-                            <li>📈 Dynamic Mode Decomposition</li>
-                            <li>🌍 International Collaboration</li>
-                            <li>🎓 Teaching & Mentoring</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+    <div class="digester" role="group" aria-label="Live digester simulation">
+      <canvas id="tank" role="img" aria-label="Cutaway of an anaerobic digester. Bubbles and the flare grow with methane output, and the liquid yellows as acids build up."></canvas>
+      <p id="status" role="status">Stable</p>
+      <div class="readouts">
+        <div><span>Methane</span><strong id="gas">2.41</strong><small>L per L per day</small><canvas id="gasTrend" aria-hidden="true"></canvas></div>
+        <div><span>Volatile acids</span><strong id="acid">8.6</strong><small>mmol per L</small><canvas id="acidTrend" aria-hidden="true"></canvas></div>
+      </div>
+      <div class="controls">
+        <label for="feed">Feed rate <output id="feedValue" for="feed">0.70 per day</output></label>
+        <input type="range" id="feed" min="0.05" max="1.4" step="0.01" value="0.7">
+        <div class="buttons">
+          <button id="auto" aria-pressed="false">Let the controller drive</button>
+          <button id="pause" aria-pressed="false">Pause</button>
         </div>
+      </div>
+    </div>
+  </div>
+  <p class="wrap caption">This digester is live. Feed it harder and gas rises, until the acids build up and the microbes wash out. It runs AM2, a <a href="https://doi.org/10.1002/bit.10036">published digestion model</a> I use in my research, at about two days per second.</p>
+</section>
+
+<section class="prize" id="prize">
+  <div class="wrap">
+    <div>
+      <p class="kicker">June 2026</p>
+      <h2>BiofuelAi won the £1 million Manchester Prize</h2>
+      <p>The UK government’s flagship AI challenge prize went to the platform our team built for biogas operators. I am one of the founding team, with Michael Short, Alan Beesley, Rohit Murali and Ruosi Zhang. In November the platform also won <a href="https://biofuelai.com/biofuelai-green-apple-award-2026/">Gold at the International Green Apple Environment Awards</a>, presented at the House of Lords.</p>
+      <p><a href="https://www.surrey.ac.uk/news/surrey-spinout-biofuelai-wins-flagship-manchester-prize-smarter-green-gas-production-heat-more-homes">Read the University of Surrey announcement</a></p>
+    </div>
+    <dl>
+      <div><dt>Site revenue</dt><dd>+6–10%</dd></div>
+      <div><dt>Site profit</dt><dd>+7–13%</dd></div>
+      <div><dt>Carbon emissions</dt><dd>−28%</dd></div>
+      <p>BiofuelAi pilot trial results, as reported by the University of Surrey.</p>
+    </dl>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <h2>News</h2>
+<!-- build:news -->
+<ul class="news">
+<li><p class="when">18 December 2026, BiofuelAi</p><a href="https://biofuelai.com/biofuelai-2026-a-year-of-firsts-biogas-optimisation/">BiofuelAi: 2026 – A Year of Firsts</a></li>
+<li><p class="when">30 November 2026, BiofuelAi</p><a href="https://biofuelai.com/behind-the-screens-at-biofuelai-november-highlights/">Behind the Screens at BiofuelAi: November Highlights</a></li>
+<li><p class="when">27 November 2026, BiofuelAi</p><a href="https://biofuelai.com/forward-planning-for-more-biogas-in-2027/">Forward Planning for More Biogas in 2027</a></li>
+<li><p class="when">26 November 2026, BiofuelAi</p><a href="https://biofuelai.com/biofuelai-green-apple-award-2026/">BiofuelAi wins Gold at the House of Lords</a></li>
+<li><p class="when">29 September 2026, BiofuelAi</p><a href="https://biofuelai.com/biofuelai-turns-one/">BiofuelAi Turns One</a></li>
+<li><p class="when">5 June 2026, BiofuelAi</p><a href="https://biofuelai.com/biofuelai-wins-1000000-manchester-prize/">BiofuelAi wins £1,000,000 Manchester Prize</a></li>
+<li><p class="when">1 May 2026, BiofuelAi</p><a href="https://biofuelai.com/biofuelsandbioenergy/">Dr Benaissa Dekhici to Speak on Biofuels &amp; Bioenergy</a></li>
+<li><p class="when">29 April 2026, BiofuelAi</p><a href="https://biofuelai.com/wba-expo-2026/">BiofuelAi exhibits at WBA Expo 2026</a></li>
+</ul>
+<!-- /build:news -->
+    <p class="links"><a href="https://www.linkedin.com/in/benaissa-dekhici">Follow me on LinkedIn</a><a href="https://biofuelai.com/">BiofuelAi</a></p>
+  </div>
+</section>
+
+<section id="expertise" class="tint">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <div class="skills">
+      <article>
+        <h3>AI and machine learning</h3>
+        <p>Models for scarce, messy plant data that say how sure they are, and LLM agents that turn their output into decisions.</p>
+        <p class="tools">PyTorch, scikit-learn, Gaussian processes, LSTM, physics-informed ML, LLM agents, MLflow</p>
+      </article>
+      <article>
+        <h3>Digital twins and simulation</h3>
+        <p>Physics-based models of digesters and whole sites, calibrated on lab and plant data and combined with machine learning.</p>
+        <p class="tools">ADM1, AM2, parameter estimation, uncertainty quantification, MATLAB/Simulink</p>
+      </article>
+      <article>
+        <h3>Control and optimisation</h3>
+        <p>Controllers and schedulers for slow, nonlinear systems, from theory taught at university to algorithms in use.</p>
+        <p class="tools">Model predictive control, system identification, Koopman operators, Bayesian optimisation, Pyomo, IPOPT</p>
+      </article>
+      <article>
+        <h3>Production software</h3>
+        <p>Cloud platforms that run these models for paying users, and pipelines that turn spreadsheets, lab results and SCADA exports into clean data.</p>
+        <p class="tools">Python, SQL, Docker, AWS, Azure, PostgreSQL, Redis, CI/CD, AI-assisted engineering</p>
+      </article>
+      <article>
+        <h3>Energy systems and economics</h3>
+        <p>Feasibility, cost and carbon studies for biomethane networks and water treatment, and smart heating control for buildings.</p>
+        <p class="tools">Techno-economic analysis, mass and energy balances, HVAC modelling</p>
+      </article>
+      <article>
+        <h3>Embedded systems and drones</h3>
+        <p>Hardware, firmware and flight control, from two years of drone development to the gadgets on my desk.</p>
+        <p class="tools">C/C++, ArduPilot, Pixhawk, RP2040, nRF52, 3D printing</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="opening">
+      <div>
+        <h2>Research</h2>
+        <p class="lead">Digesters are slow, biological and barely instrumented. A mistake made today can take weeks to appear. My work combines three ways of dealing with that.</p>
+      </div>
+      <img src="images/speaking.webp" width="1400" height="1051" loading="lazy" alt="Benaissa Dekhici speaking in front of a Supergen Bioenergy banner">
+    </div>
+    <div class="threads">
+      <article>
+        <h3>Model the biology</h3>
+        <p>Mechanistic models such as ADM1 and AM2, adapted to real feedstocks and tested against reactors. One recent study calibrated on one lab reactor and predicted a second, independent one with R² of 0.85.</p>
+        <a href="https://doi.org/10.1016/j.ecmx.2026.102135">Co-digestion model validation, 2026</a>
+      </article>
+      <article>
+        <h3>Learn from the data</h3>
+        <p>Gaussian processes and LSTM networks that predict gas and stability where first principles fall short, with an honest measure of their own uncertainty.</p>
+        <a href="https://doi.org/10.69997/sct.121877">Multi-task Gaussian processes for biogas, 2025</a>
+        <a href="https://arxiv.org/abs/2610.39768">LSTM soft sensors for industrial plants, 2026</a>
+      </article>
+      <article>
+        <h3>Control the process</h3>
+        <p>Reducing complex models to something a controller can use in real time, through Koopman operators, dynamic mode decomposition and model predictive control.</p>
+        <a href="https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf">Koopman control of the chemostat, 2023</a>
+        <a href="https://hal.science/hal-02928872">ADM1 reduced from 35 states to 7, 2020</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="tint">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="rows">
+      <article>
+        <p class="when">Feb 2024 – present</p>
+        <div>
+          <h3>Rapid digitalisation of bioenergy</h3>
+          <p class="who">UKRI Supergen Bioenergy Impact Hub</p>
+          <p>A framework and roadmap to help bioenergy companies adopt digital decision tools for experiment design, real-time control and process optimisation under uncertainty.</p>
+          <p class="links"><a href="https://gtr.ukri.org/projects?ref=EP%2FY016300%2F1">Project record</a><a href="https://doi.org/10.1016/j.biombioe.2026.109507">Industry survey paper</a></p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Jan – Aug 2025</p>
+        <div>
+          <h3>Biomethane Islands</h3>
+          <p class="who">Future Energy Networks, Network Innovation Allowance</p>
+          <p>Can part of the gas grid run on biomethane alone? An optimisation model sizes digesters, storage, gas cleaning and carbon capture, with costs, emissions and seasonal operation. The published study applies it to the Inverness network and finds the business model feasible.</p>
+          <p class="links"><a href="https://portal.futureenergynetworks.org.uk/content/projects/NIA2_SGN0072">Project record</a><a href="https://doi.org/10.69997/sct.198589">Paper</a></p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Nov 2024 – Feb 2025</p>
+        <div>
+          <h3>D-Xpert, smart energy saving for buildings</h3>
+          <p class="who">Innovate UK</p>
+          <p>A dynamic heat-flow model, HVAC profiling, an occupancy model using lidar, and a model predictive controller built in Pyomo, integrated with the D-Xpert platform.</p>
+          <p class="links"><a href="https://gtr.ukri.org/projects?ref=10097909">Project record</a></p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Jul – Dec 2024</p>
+        <div>
+          <h3>Fluid dynamics meets digestion kinetics</h3>
+          <p class="who">Carbon Recycling Network, Business Interaction Voucher</p>
+          <p>An automated link between CFD simulations and kinetic models, with Bayesian optimisation choosing mixer designs that raise gas yield for less energy.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Oct 2024</p>
+        <div>
+          <h3>Techno-economics of a new water treatment system</h3>
+          <p class="who">Consultancy, Intelligent Tomorrow Ltd</p>
+          <p>Mass and energy balances, capital and operating costs, a pilot-scale design and a profitability assessment.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">2021 – 2023</p>
+        <div>
+          <h3>Energy from hydrothermal carbonisation products</h3>
+          <p class="who">University of Trento and INRAE</p>
+          <p>A four-state model of a digester fed on hydrochar and HTC liquor, compared with 164 days of experimental data.</p>
+          <p class="links"><a href="https://doi.org/10.1145/3680281">Paper</a></p>
+        </div>
+      </article>
+      <article>
+        <p class="when">2017 – 2019</p>
+        <div>
+          <h3>VTOL drone control system</h3>
+          <p class="who">CRTI, Algiers</p>
+          <p>Hardware integration, ArduPilot software and navigation algorithms for vertical take-off and landing drones.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap">
+    <h2>Software</h2>
+    <div class="feature">
+      <div>
+        <h3>OpenAD-lib</h3>
+        <p>An open-source Python library for anaerobic digestion digital twins. It puts mechanistic models (ADM1, AM2), machine-learning surrogates (LSTM, multi-task GP), calibration and model predictive control behind one interface, with uncertainty carried through.</p>
+        <p class="links"><a href="https://github.com/benmola/OpenAD-lib">GitHub</a><a href="https://doi.org/10.69997/sct.190606">Paper</a></p>
+      </div>
+      <pre tabindex="0" aria-label="OpenAD-lib example"><code>import openad_lib as openad
+
+model = openad.AM2Model()
+data = openad.load_sample_data('am2_lab')
+model.load_data_from_dataframe(
+    data,
+    S1in_col='SCODin', S1out_col='SCODout',
+    S2out_col='VFAout', Q_col='Biogas',
+)
+
+best = openad.AM2Calibrator(model).calibrate(
+    params_to_tune=['m1', 'K1', 'm2', 'Ki', 'K2'],
+    n_trials=50,
+)</code></pre>
+    </div>
+    <h3 class="sub">Digestion modelling on GitHub</h3>
+<!-- build:repos-digestion -->
+<ul class="repos">
+<li><h4><a href="https://github.com/benmola/OpenAD-lib">OpenAD-lib</a></h4><p>Digital twins for anaerobic digestion: ADM1, AM2, machine-learning surrogates, calibration and predictive control in one Python library.</p><p class="tools">Python notebooks, 3 stars</p></li>
+<li><h4><a href="https://github.com/benmola/AI4AD-ADM1-Workshop">AI4AD ADM1 workshop</a></h4><p>Teaches ADM1 simulation to plant operators and researchers with no coding experience. <a href="https://colab.research.google.com/github/benmola/AI4AD-ADM1-Workshop/blob/main/UI-Workshop.ipynb">Open in Colab</a></p><p class="tools">Python notebooks, 4 stars</p></li>
+<li><h4><a href="https://github.com/benmola/Order-Reduction-of-ADM1-model-using-DMD-method-">ADM1 order reduction</a></h4><p>Shrinks ADM1 from 35 states to 7 with dynamic mode decomposition, so a controller can use it.</p><p class="tools">MATLAB</p></li>
+<li><h4><a href="https://github.com/benmola/Data-driven-modeling-of-the-AM2-model-using-DMDc">AM2 with DMDc</a></h4><p>Equation-free, control-ready models of the AM2 digestion process.</p><p class="tools">MATLAB, 2 stars</p></li>
+<li><h4><a href="https://github.com/benmola/Data-Driven-Control-Of-The-Chemostat">Chemostat control</a></h4><p>Data-driven control of a chemostat using Koopman operator theory.</p><p class="tools"></p></li>
+<li><h4><a href="https://github.com/benmola/Forecast-of-chemostat-dynamics-using-data-driven-approach">Chemostat forecasting</a></h4><p>Predicts nonlinear bioreactor dynamics with a linear Koopman model.</p><p class="tools">MATLAB, 2 stars</p></li>
+<li><h4><a href="https://github.com/benmola/SBIH_Virtual_Bioreactor">Reactor Control Challenge</a></h4><p>An interactive museum exhibit: steer a virtual digester with a motion-sensing box, then hand over to AI.</p><p class="tools">Python</p></li>
+</ul>
+<!-- /build:repos-digestion -->
+    <h3 class="sub">Other projects</h3>
+<!-- build:repos-other -->
+<ul class="repos">
+<li><h4><a href="https://github.com/benmola/Quick-Step-by-Step-Tutorial-on-Bayesian-Optimisation-">Bayesian optimisation tutorial</a></h4><p>A short, step-by-step notebook.</p><p class="tools">Python notebooks</p></li>
+<li><h4><a href="https://github.com/benmola/ISOC">Surrey ISOC app</a></h4><p>A prayer-times app for the University of Surrey community, for web and Android.</p><p class="tools">TypeScript, 1 star</p></li>
+<li><h4><a href="https://github.com/benmola/PowerA_Xbox_One_Mod">Pico gamepad host</a></h4><p>Embedded firmware that lets a Raspberry Pi Pico read an Xbox controller.</p><p class="tools">C, 1 star</p></li>
+</ul>
+<!-- /build:repos-other -->
+    <p class="links"><a href="https://github.com/benmola">All repositories on GitHub</a></p>
+  </div>
+</section>
+
+<section id="publications" class="tint">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <div class="filter" hidden>
+      <div role="group" aria-label="Filter by type">
+        <button data-type="" aria-pressed="true">All</button>
+        <button data-type="journal" aria-pressed="false">Journal</button>
+        <button data-type="conference" aria-pressed="false">Conference</button>
+        <button data-type="preprint" aria-pressed="false">Preprint</button>
+        <button data-type="thesis" aria-pressed="false">Thesis</button>
+      </div>
+      <label for="search">Search <input type="search" id="search" placeholder="Title, author or topic"></label>
+    </div>
+    <p id="none" role="status"></p>
+<!-- build:publications -->
+<div class="year"><h3>2026</h3><ul>
+<li data-type="preprint"><a href="https://arxiv.org/abs/2610.39768">Multi-output LSTM soft sensors for industrial anaerobic co-digestion using LSTM-beta-VAE generative data augmentation</a>
+<p>Rohit Murali, <b>Benaissa Dekhici</b>, Tao Chen, Dongda Zhang, Michael Short</p><p>arXiv:2610.39768</p>
+<details><summary>Abstract</summary><p>Anaerobic digestion (AD) requires close monitoring of key process variables, including pH, the ratio of volatile organic acids to alkaline buffer capacity and biogas production, to maintain biological stability and prevent process failure. While mechanistic frameworks such as the Anaerobic Digestion Model No. 1 are highly parameterised, computationally expensive, and difficult to calibrate for real-time applications, data-driven Long Short-Term Memory (LSTM) networks offer a potentially more adaptable alternative. However, current data-driven approaches in AD are predominantly limited to single-output architectures that focus solely on production yields, as opposed to simultaneous prediction of vital stability indicators. Furthermore, industrial AD datasets are typically sparse and skewed toward steady-state operations. Baseline evaluations demonstrated this scarcity prevents standard algorithms (Random Forest, XGBoost) and unaugmented LSTMs from recognising the transition to unstable operations, resulting in poor estimation of stability indicators. To overcome these challenges, this study proposes a novel generative data augmentation framework using an LSTM-beta-Variational Autoencoder coupled with a multi-output LSTM (MO-LSTM) soft sensor. By synthesising physically valid sequences of these transitions to unstable operations from one year of full-scale plant data, the method safely populates sparse regions of the feature space. Trained on this augmented dataset, the MO-LSTM achieved robust simultaneous estimation across all targets. This approach mitigates data sparsity, providing a basis for hybrid mechanistic-data-driven modelling and early-warning soft sensors in industrial bioprocesses.</p></details>
+</li>
+<li data-type="journal"><a href="https://doi.org/10.1016/j.biortech.2026.135967">Towards the integration of mechanistic, microbial, and machine learning approaches in anaerobic digestion modelling and control: a review of current progress and implementation strategies</a>
+<p>Rohit Murali, <b>Benaissa Dekhici</b>, Bang Du, Bing Guo, Tao Chen, Dongda Zhang, Michael Short</p><p>Bioresource Technology, vol. 464 (January 2027 issue)</p>
+</li>
+<li data-type="journal"><a href="https://doi.org/10.1016/j.bej.2026.110351">Anaerobic co-digestion of agricultural feedstock at industrial scale: Validating ‘Physical Twin’ lab scale parameters and modelling complex feedstock co-digestion</a>
+<p>Rohit Murali, <b>Benaissa Dekhici</b>, Tao Chen, Dongda Zhang, Michael Short</p><p>Biochemical Engineering Journal, vol. 236</p>
+</li>
+<li data-type="journal"><a href="https://doi.org/10.1016/j.biombioe.2026.109507">Digitalising bioenergy processes: Surveying literature and industrial experience to understand progress, challenges and opportunities</a>
+<p><b>Benaissa Dekhici</b>, Michael Short</p><p>Biomass and Bioenergy, vol. 214</p>
+</li>
+<li data-type="journal"><a href="https://doi.org/10.1016/j.ecmx.2026.102135">Modelling anaerobic co-digestion with agricultural feedstock: model validation and cross-reactor verification</a>
+<p>Rohit Murali, <b>Benaissa Dekhici</b>, Tao Chen, Dongda Zhang, Michael Short</p><p>Energy Conversion and Management: X, vol. 31</p>
+<details><summary>Abstract</summary><p>As the United Kingdom (UK) targets net-zero emissions by 2050, anaerobic digestion (AD) has become a cornerstone of renewable energy infrastructure. However, mathematical models, such as the Anaerobic Digestion Model No. 1 (ADM1), often struggle with high-solids agricultural feedstocks because they rely on Chemical Oxygen Demand (COD), a metric that introduces significant experimental error. To overcome this, this study applies an established mass-based ADM1 framework tailored for the co-digestion of maize silage and cow manure sourced from a UK AD site. This study uses a parallel reactor framework, using two identical laboratory-scale reactors to physically replicate the dynamic conditions of the full-scale site. A Global Sensitivity Analysis was first conducted, identifying biomass decay and carbohydrate breakdown rates as the most influential factors affecting system stability and model accuracy. The model was calibrated using data from the first reactor and then tested against an independent second reactor subjected to significant organic loading stress. Results show high predictive capabilities, with the model achieving a R² of 0.81 for biogas production during calibration. The model maintained high predictive accuracy during the validation test of the second physical twin, achieving an R² of 0.85, proving that the framework is robust and not overfitted to a single dataset. While predicting rapid fluctuations in pH and alkalinity remains challenging, the mass-based approach effectively forecasts gas yields and captures the qualitative trends of process stability. This methodology provides a reliable foundation for robust process modelling, offering a scalable tool for the UK biogas sector to optimise AD.</p></details>
+</li>
+<li data-type="conference"><a href="https://doi.org/10.69997/sct.190606">OpenAD-lib: Open-Source Framework for Uncertainty-Aware Anaerobic Digestion Digital Twins</a>
+<p><b>Benaissa Dekhici</b>, Rohit Murali, Michael Short</p><p>Systems &amp; Control Transactions, vol. 6 (ESCAPE 36)</p>
+<details><summary>Abstract</summary><p>This paper presents OpenAD-lib, an open-source Python framework for anaerobic digestion (AD) digital twins, unifying mechanistic models, machine learning (ML) surrogates, and model predictive control (MPC) within a modular ecosystem. OpenAD-lib addresses the critical fragmentation in AD digitalisation by bridging mechanistic and data-driven paradigms under explicit uncertainty. By integrating uncertainty-aware feedstock characterisation with robust process control, the platform enables the transition from isolated research tools to fully integrated digital twins, delivering economic and environmental value in AD systems.</p></details>
+</li>
+<li data-type="conference"><a href="https://doi.org/10.69997/sct.198589">Techno-Economic Assessment and Optimisation of Self-Sufficient Biomethane Systems for Regional Decarbonisation</a>
+<p>Meshkat Dolat, <b>Benaissa Dekhici</b>, Michael Short</p><p>Systems &amp; Control Transactions, vol. 6 (ESCAPE 36)</p>
+<details><summary>Abstract</summary><p>Existing gas network infrastructure are important national energy assets, transporting mostly fossil-derived natural gas to end-users. Biomethane, methane derived from anaerobic digestion (AD) of organic matter, presents a potential route to replace fossil fuels with home-grown renewable gas. Combined with carbon capture and storage (CCS) of the CO2 in the biogas potentially results in carbon negative energy. This work seeks to understand the feasibility of operating a part of the gas network isolated from the main natural gas network fully on biomethane in Scotland. We present an integrated techno-economic optimisation framework for designing self-sufficient biomethane islands, applied to the Inverness network. The model, implemented as a nonlinear program (NLP), maximises annual net profit from biomethane sales and Green Gas Support Scheme (GGSS) tariffs subject to practical constraints such as GGSS-compliance of =50 % waste-derived biomethane, seasonal supply, land/scale, demand balancing with centralised liquefied natural gas (LNG) storage, and a life-cycle global warming potential (GWP) metric. Three archetypes are analysed: Type A (crop-dominated, manure co-digestion), Type B (food/industrial wastes, grass/manure support), and Type C (distillery residues + grass/manure). In Inverness, feasible solutions include: Type A (2 large ~92, 000 m³ digestion plants at ~23 ha/site producing 97.39 Mm³ y^-1 of gas; net revenue £13.4 M y^-1; GWP ~42.2 ktCO2e/y), Type B (1 ~97, 000 m³ plant at ~24 ha, producing 48.69 Mm³ y^-1 gas; net revenue £9.4 m y^-1; GWP ~48.0 ktCO2e/y), and Type C (2 large ~110, 000 m³ plants at ~27 ha, producing 97.4 Mm³ y^-1 of gas; net revenue £13.0 m y^-1; GWP ~47.2 ktCO2e/y). Type B is most profitable per unit capacity due to gate-fee feedstocks but carries higher GWP (mostly from grass-silage cultivation). The model balances a combination of dynamic feeding of different recipes with using a centralised LNG storage to buffers seasonal deficits and maximise asset utilisation; optional CO2 liquefaction (~87.7 kt y^-1 per large site at ~151 kWh t^-1) enables near/net-negative operation under low-carbon power. Our results find that the business model is feasible for Inverness and highlight the value of systems thinking and the need for policy reform (particularly lifting the 250 GWh y^-1 cap for GGSS and rewarding carbon intensity rather than just waste-derived methane) to unlock larger, efficient, low-emission regional systems.</p></details>
+</li>
+<li data-type="journal"><a href="https://doi.org/10.1016/j.rser.2025.116402">Anaerobic digestion site-wide optimisation and decision-making: An industrial perspective and review</a>
+<p>Rohit Murali, Angela Bywater, Meshkat Dolat, <b>Benaissa Dekhici</b>, Mohammadamin Zarei, Lauren Hilton, Jhuma Sadhukhan, Dongda Zhang, Michael Short</p><p>Renewable and Sustainable Energy Reviews</p>
+<details><summary>Abstract</summary><p>Anaerobic digestion (AD) is a renewable energy technology for energy recovery via biogas production, providing a route for a circular economy via waste valorisation. Currently, AD systems are largely operated conservatively based on experience from operators, due to the challenges behind predicting system responses to changing feedstocks. This study leverages insights and reflections from a workshop with industry professionals on the necessity for more reliable decision-making tools to assist operators and examines the incorporation of advanced methods for real-time decision-support for AD systems.</p></details>
+</li>
+</ul></div>
+<div class="year"><h3>2025</h3><ul>
+<li data-type="conference"><a href="https://psecommunity.org/LAPSE:2025.0213">Mechanistic and Data-Driven Models for Predicting Biogas Production in Anaerobic Digestion Processes</a>
+<p>Rohit Murali, <b>Benaissa Dekhici</b>, Tao Chen, Dongda Zhang, Michael Short</p><p>Systems &amp; Control Transactions, vol. 4 (ESCAPE 35)</p>
+<details><summary>Abstract</summary><p>Accurately predicting biogas production for real-time applications remains a challenge in anaerobic digestion (AD) due to the process&#x27;s complexity and dynamic nature. This study compares mechanistic and data-driven models for biogas prediction using lab-scale data. A state estimation framework with Haldane kinetics achieved R² = 0.91, while a Long Short-Term Memory (LSTM) model with Bayesian Optimisation showed superior performance (R² = 0.93–0.98). The LSTM model was further applied to industrial data, maintaining high accuracy (R² = 0.95–0.97) and demonstrating its scalability.</p></details>
+</li>
+<li data-type="conference"><a href="https://doi.org/10.69997/sct.121877">Data-Driven Modelling of Biogas Production Using Multi-Task Gaussian Processes</a>
+<p><b>Benaissa Dekhici</b>, Michael Short</p><p>Systems &amp; Control Transactions, vol. 4 (ESCAPE 35)</p>
+<details><summary>Abstract</summary><p>This study introduces the novel application of a Multi-Task Gaussian Process (MTGP) model to predict biogas production and critical anaerobic digestion (AD) performance indicators (soluble COD, volatile fatty acids (VFAs)), addressing feedstock variability and dynamic process behavior. We compare the MTGP against the widely used mechanistic AM2 model to evaluate its accuracy and applicability for probabilistic modeling in AD systems. The MTGP framework leverages multi-output correlations and uncertainty quantification, trained on experimental data, achieving superior predictive performance over AM2in this study, with lower RMSE (SCOD: 0.32 g/L; VFAs: 0.87 mmol/L; biogas: 0.15 L/day) and higher R² values (SCOD:0.91, VFAs:0.94, biogas :0.88) under the conditions tested. While AM2 provides biochemical insights, its reliance on unvalidated assumptions may limits robustness. The flexibility of MTGP and precision suggest its potential for real-world applications such as Bayesian Optimization and Design of Experiments, enabling data-driven process enhancement without mechanistic constraints. This work establishes MTGP as a pioneering tool for AD optimization, bridging data-driven efficiency with practical bioenergy challenges.</p></details>
+</li>
+</ul></div>
+<div class="year"><h3>2024</h3><ul>
+<li data-type="thesis"><a href="https://doi.org/10.13140/RG.2.2.27352.26883">Data-Driven Modeling, Order Reduction and Control of Anaerobic Digestion Processes</a>
+<p><b>Benaissa Dekhici</b></p><p>Ph.D. thesis, University of Tlemcen</p>
+<details><summary>Abstract</summary><p>This research delves into the realms of data-driven modeling, order reduction, and control strategies within the context of Anaerobic Digestion (AD) processes. The study is centered on addressing pivotal challenges in this domain and delivering innovative contributions to the field. The primary objectives encompass streamlining the complexity of the Anaerobic Digestion Model No.1 (ADM1) for the specific purpose of control, as well as the exploration of suitable data-driven techniques to achieve precise modeling and prediction of AD systems. Furthermore, the research endeavors to extract kinetics reactions from simulated time-series AD data, develop robust predictive models for Chemostat dynamics under both Monod and Haldane kinetics through data-driven methodologies, and employ the Koopman Operator theory to enable data-driven modeling and control of the Chemostat system, relying solely on substrate measurements. By adopting a data-driven approach, this research aims to provide profound insights into the intricacies of AD processes, thereby shedding light on their complex dynamics and advancing our comprehension beyond conventional models. It introduces an alternative modeling perspective exclusively grounded in data, augmenting our analytical capabilities within the realm of AD processes. The research rigorously evaluates and tests a variety of data-driven techniques, yielding intriguing results. Notably, the application of the Koopman Operator theory represents a significant contribution, particularly in scenarios where measurement resources are limited. This innovation holds the potential to pave the way for robust control strategies within AD systems, ultimately enhancing their sustainability and efficiency.</p></details>
+</li>
+<li data-type="journal"><a href="https://doi.org/10.1145/3680281">Modeling of biogas production from hydrothermal carbonization products in a continuous anaerobic digester</a>
+<p><b>Benaissa Dekhici</b>, Boumediene Benyahia, Brahim Cherki, Luca Fiori, Gianni Andreottola</p><p>ACM Trans. Model. Comput. Simul.</p>
+<details><summary>Abstract</summary><p>The coupling between anaerobic digestion and hydrothermal carbonization (HTC) is a promising alternative for sustainable energy production. This study presents a dynamic model tailored for a lab-scale anaerobic digester operating on HTC products, specifically hydrochar and HTC liquor derived from sewage and agro-industrial digestate. Leveraging a modified version of the Anaerobic Model 2 (AM2), our simplified model of four states integrates pH and biomass decay rates into biomass kinetics. Simulation results of the mode were compared with experimental data collected over 164 days from the digester. The obtained results have proven the ability of the proposed model to predict the trend of the biogas production as well as important measured outputs of the bioreactor. The developed model could be used to control and optimize the performance of the digester, which provides potential for bioenergy production from waste streams such as digestate and digestate treated through the HTC process.</p></details>
+</li>
+</ul></div>
+<div class="year"><h3>2023</h3><ul>
+<li data-type="journal"><a href="https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf">Data-Driven Control of the Chemostat Using the Koopman Operator Theory</a>
+<p><b>Benaissa Dekhici</b>, Boumediene Benyahia, Brahim Cherki</p><p>U.P.B. Sci. Bull., Series C</p>
+<details><summary>Abstract</summary><p>The chemostat is widely used as a laboratory pilot for bioprocess studies. Chemostat models are nonlinear and rarely used in modern control experiments. For a data-driven control strategy, we use the Koopman operator approach to derive a linear model for a simple chemostat with one substrate and one biomass, using only the chemostat&#x27;s input-output data. For chemostat control, we use the linear Koopman model to develop a MPC controller. The linear Koopman model best fits chemostat data compared to the local linearization-based model. In addition, the MPC based on the Koopman model gives very satisfying results compard with a linear MPC controller when applied to control the chemostat. The results are gained for a large space of initial conditions when chemostat control is usually limited.</p></details>
+</li>
+<li data-type="conference"><a href="https://doi.org/10.1109/ICEEE59925.2023.00081">Data-Driven Determination of the Governing Equations of the Continuously Stirred Tank Reactor</a>
+<p><b>Benaissa Dekhici</b>, Boumediene Benyahia, Brahim Cherki</p><p>10th ICEEE, Istanbul, Turkey</p>
+<details><summary>Abstract</summary><p>This paper presents a data-driven approach for identifying the governing equations or ODEs of a continuously stirred tank reactor (CSTR) system. The paper employs the sparse identification of nonlinear dynamics (SINDy) algorithm, a popular and versatile method used for discovering nonlinear dynamical system models from data. The SINDy-PI (parallel, implicit) framework, a robust variation of the SINDy method, is used to find the implicit dynamics and rational nonlinearities of the CSTR for both Monod and Haldane types of specific growth rates. The simulation results demonstrate the accuracy of the method in inferring the ODEs of the CSTRs using limited and noisy data. The proposed method can be used to improve our understanding of complex systems and inform the design of control strategies.</p></details>
+</li>
+</ul></div>
+<div class="year"><h3>2022</h3><ul>
+<li data-type="conference"><a href="https://hal.science/hal-03696038">Dynamic Mode Decomposition with Control for Data-driven Modeling of Anaerobic Digestion Process</a>
+<p><b>Benaissa Dekhici</b>, Boumediene Benyahia, Brahim Cherki</p><p>16th African Conference on Research in Computer Science and Applied Mathematics (CARI), Tunis, Tunisia</p>
+<details><summary>Abstract</summary><p>This paper proposes a data-driven modeling approach for complex Anaerobic Digestion (AD) systems. This method is called Dynamic Mode Decomposition with Control (DMDc), which is an emerging equation-free technique for deducing global linear state-space input-output models with actuation for complex systems. DMDc is applied to a set of data generated from simulating the Ordinary Differential Equations (ODEs) of the Anaerobic Model 2 (AM2) using MATLAB. The simulation results demonstrate the prediction accuracy of the linear state-space model generated from the DMDc algorithm.</p></details>
+</li>
+</ul></div>
+<div class="year"><h3>2021</h3><ul>
+<li data-type="conference"><a href="https://doi.org/10.1109/iccad52417.2021.9638749">Forecast of chemostat dynamics using data-driven approach</a>
+<p><b>Benaissa Dekhici</b>, Boumediene Benyahia, Brahim Cherki</p><p>2021 International Conference on Control, Automation and Diagnosis (ICCAD), Grenoble, France</p>
+<details><summary>Abstract</summary><p>This paper deals with the forecast of chemostat dynamics using a data-driven approach. We construct a data-driven model (predictor) based on the Koopman operator theory, which can predict the future state of the nonlinear dynamical system of the chemostat by only measuring the input and output of the system. We are presenting a predictor with a linear structure, that can be used for diagnostics, state estimation and future state prediction and control of nonlinear chemostat. Importantly, the method of generating such linear predictors is entirely data-driven and extremely simple, leading to nonlinear data transformation (embedding), and a linear least squares problem in the embedded space which can be readily solved for large data sets. We show in simulations that Koopman approach best predicts the system trajectories compared to a local linearization methods.</p></details>
+</li>
+</ul></div>
+<div class="year"><h3>2020</h3><ul>
+<li data-type="conference"><a href="https://hal.science/hal-02928872">Model order reduction using Dynamic Mode Decomposition: Application to the Anaerobic Digestion Model N.1 (ADM1)</a>
+<p><b>Benaissa Dekhici</b>, Boumediene Benyahia, Brahim Cherki</p><p>15th African Conference on Research in Computer Science and Applied Mathematics (CARI), Thiès, Senegal</p>
+<details><summary>Abstract</summary><p>The Anaerobic Digestion Model No.1 (ADM1) is by far the most detailed model for the simulation and monitoring of Anaerobic Digestion (AD) processes. However, the ADM1 model is not dedicated for control purposes, due to its high dimension with 35 state variables. Dynamic Mode Decomposition (DMD) technique was applied to reduce the ADM1 order, using data generated from the Benchmark Simulation Model No. 2 (BSM2). The method allows to obtain a global linear model with only 7 state variables, which are coherent with dominant dynamics of the ADM1. We show in simulation that we can reconstruct original state variables of ADM1 model.</p></details>
+</li>
+</ul></div>
+<!-- /build:publications -->
+    <p class="links"><a href="https://scholar.google.com/citations?user=ELEdK98AAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0002-2660-1029">ORCID</a><a href="https://www.researchgate.net/profile/Benaissa-Dekhici">ResearchGate</a></p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="rows">
+      <article>
+        <p class="when">Jun 2025 – present</p>
+        <div>
+          <h3>Co-founder and Director of Product Development</h3>
+          <p class="who">BiofuelAi, Guildford, UK</p>
+          <p>I lead product development for an AI platform that supports decisions at biogas plants: machine-learning models and LLM-based agents, physics-based simulation with optimisation and control, and the cloud applications (AWS, Azure) operators use, from research prototype to production.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Feb 2024 – Jun 2026</p>
+        <div>
+          <h3>Postdoctoral Researcher, Bioenergy Process Optimisation and Control</h3>
+          <p class="who">University of Surrey, UK</p>
+          <p>Physics-informed machine learning for biogas prediction and reproducible simulation frameworks, developed with chemists and biologists for the Supergen Bioenergy Impact Hub.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">2018 – present</p>
+        <div>
+          <h3>Researcher</h3>
+          <p class="who">Tlemcen Automatics Laboratory (LAT), Algeria</p>
+          <p>National and international research collaborations in control.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">2019 – 2021</p>
+        <div>
+          <h3>Teaching Assistant</h3>
+          <p class="who">University of Tlemcen, Algeria</p>
+          <p>Linear multivariable systems, nonlinear systems and optimal control, including lab exercises and student supervision.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Jun – Sept 2019</p>
+        <div>
+          <h3>Trainer</h3>
+          <p class="who">FROMAC Academy, Tlemcen, Algeria</p>
+          <p>Professional courses in automatics and industrial data processing.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">May 2017 – Jun 2019</p>
+        <div>
+          <h3>Research Support Engineer</h3>
+          <p class="who">Research Center in Industrial Technologies (CRTI), Algiers, Algeria</p>
+          <p>Drone hardware and software development, leading interdisciplinary teams.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">Sept – Oct 2016</p>
+        <div>
+          <h3>Trainee Automation Engineer</h3>
+          <p class="who">LATAFNA Mill, Tlemcen, Algeria</p>
+        </div>
+      </article>
     </div>
 
-    <script src="index.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <h3 class="sub" id="education">Education</h3>
+    <div class="rows">
+      <article>
+        <p class="when">2018 – 2024</p>
+        <div>
+          <h3>Ph.D. in Automatics</h3>
+          <p class="who">University of Tlemcen, with LBE-INRAE Narbonne, France</p>
+          <p>Thesis: <a href="https://doi.org/10.13140/RG.2.2.27352.26883">Data-Driven Modeling, Order Reduction and Control of Anaerobic Digestion Processes</a>. Supervised by Prof. Boumediene Benyahia and Prof. Brahim Cherki. Two years as a visiting student at the University of Trento, Italy (2021 – 2023).</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">2013 – 2015</p>
+        <div>
+          <h3>M.Sc. in Automatics and Industrial Data Processing</h3>
+          <p class="who">University of Tlemcen</p>
+          <p>Thesis on control of a Parrot Bebop quadrotor. Supervised by Dr. Mohammed Rida Mokhtari and Prof. Brahim Cherki.</p>
+        </div>
+      </article>
+      <article>
+        <p class="when">2009 – 2013</p>
+        <div>
+          <h3>B.Sc. in Automatics</h3>
+          <p class="who">University of Tlemcen</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="opening talks-head" id="talks">
+      <div>
+        <h3 class="sub">Talks and training</h3>
+        <p>I speak about digitalising bioenergy to researchers, operators and industry. <a href="https://www.youtube.com/watch?v=Yr1E7mLXYcU&amp;t=1676s">Watch my AI for Net Zero webinar</a>.</p>
+      </div>
+      <img src="images/presenting.webp" width="1200" height="900" loading="lazy" alt="Benaissa Dekhici presenting from a lectern to a seminar audience">
+    </div>
+<!-- build:talks -->
+<ul class="talks">
+<li><span class="when">25-26 June 2026</span><div><strong>7th International Conference on Biofuels and Bioenergy</strong><p>Edinburgh. Announced speaker on AI-driven anaerobic digestion.</p></div></li>
+<li><span class="when">6-9 July 2025</span><div><strong>35th European Symposium on Computer Aided Process Engineering (ESCAPE 35)</strong><p>Ghent, Belgium. Attended conference and gave a presentation on "Data-Driven Modelling of Biogas Production Using Multi-Task Gaussian Processes."</p></div></li>
+<li><span class="when">16-19 December 2024</span><div><strong>AI for Net Zero Conference</strong><p>University of Exeter. Attended conference and gave a presentation on "Data-Driven Modelling and Predictive Control of Biogas Production in an Anaerobic Digestion Process."</p></div></li>
+<li><span class="when">9-13 December 2024</span><div><strong>2024 Metabolic Modelling Workshop</strong><p>Nottingham. Attended workshop on metabolic modelling techniques.</p></div></li>
+<li><span class="when">2-6 September 2024</span><div><strong>2024 Summer School on Bayesian Optimization</strong><p>Imperial College London. Attended summer school and presented a poster titled "Data-Driven Modelling and Control of Biogas Production in a Simple Chemostat with Monod Kinetics" at the PSE Research Day (Sept 6).</p></div></li>
+<li><span class="when">2024</span><div><strong>AI for NetZero Webinars</strong><p>Online. Delivered a talk on "Integrating Advanced Data-Driven Techniques in Bioenergy: Insights from Anaerobic Digestion Process Optimisation". <a href="https://www.youtube.com/watch?v=Yr1E7mLXYcU&amp;t=1676s">Watch on YouTube</a></p></div></li>
+</ul>
+<details class="more"><summary>Earlier and other activities</summary><ul class="talks">
+<li><span class="when">24-26 July 2024</span><div><strong>6th Annual EBNet Early Career Researcher Conference (ECR24)</strong><p>Newcastle University. Successfully delivered an oral presentation.</p></div></li>
+<li><span class="when">8-10 May 2023</span><div><strong>2023 10th International Conference on Electrical and Electronics Engineering (ICEEE 2023)</strong><p>Istanbul, Turkey. Successfully delivered an oral presentation.</p></div></li>
+<li><span class="when">2022</span><div><strong>16th African Conference on Research in Computer Science and Applied Mathematics (CARI)</strong><p>Tunis, Tunisia. Participation in conference.</p></div></li>
+<li><span class="when">23 Nov 2022</span><div><strong>Online Professional English Network&#x27;s (OPEN) 2022 English for Science, Technology, Engineering, and Mathematics (STEM) MOOC</strong><p>Online. Completed MOOC developed by the University of Pennsylvania and adapted by FHI 360.</p></div></li>
+<li><span class="when">2021</span><div><strong>IEEE International Conference on Control, Automation and Diagnosis (ICCAD)</strong><p>Grenoble, France. Participation in conference.</p></div></li>
+<li><span class="when">29 Sept 2021</span><div><strong>IEEE Authorship and Open Access Symposium</strong><p>Online. Participation in symposium on "How to publish Open Access with IEEE to increase the exposure and impact of your research", organized by IEEE Xplore.</p></div></li>
+<li><span class="when">16 Sept 2021</span><div><strong>Research Presentation at University of Trento</strong><p>Trento, Italy. Presented a summary of research: "Data-driven Modeling, Order Reduction and Control of the Anaerobic Digestion Process".</p></div></li>
+<li><span class="when">6-9 Apr 2021</span><div><strong>Spring School on Data-driven Model Learning of Dynamic Systems</strong><p>Ecole Central de Lyon, France (Virtual). Participation in spring school on data-driven model learning.</p></div></li>
+<li><span class="when">Jan 2021</span><div><strong>Webinaire commun entre le réseau TREASURE et le réseau REUSE d&#x27;INRAE</strong><p>Online. Participation in TREASURE webinar for treatment and Sustainable Reuse of Effluents in Semiarid Climates.</p></div></li>
+<li><span class="when">2020</span><div><strong>15th African Conference on Research in Computer Science and Applied Mathematics (CARI)</strong><p>Thiès, Senegal. Participation in conference.</p></div></li>
+<li><span class="when">Jan 2019</span><div><strong>Annual PhD seminar, Laboratoire d&#x27;Automatique de Tlemcen</strong><p>Tlemcen, Algeria. Participation in annual PhD seminar.</p></div></li>
+<li><span class="when">28-29 April 2019</span><div><strong>Deep Learning Training</strong><p>Tlemcen, Algeria. Training in Deep Learning jointly organized by the University of Tlemcen and Rowan University, New Jersey, USA.</p></div></li>
+</ul></details>
+<!-- /build:talks -->
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="images/portrait.webp" width="450" height="479" loading="lazy" alt="Benaissa Dekhici by the Seine in Paris">
+    <div>
+      <h2>Outside the lab</h2>
+      <p>I have lived in Algeria, Italy, Turkey and the UK, and speak Arabic, English and French. I follow Real Madrid and Arsenal, play chess and enjoy its Cold War history, and am rarely without a video game on the go.</p>
+      <p>Electronics is the hobby that never left me. I 3D-print, build, and take things apart, most recently <a href="https://github.com/benmola/PowerA_Xbox_One_Mod">getting a Raspberry Pi Pico to talk to an Xbox controller</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lead">I am glad to hear from plant operators, researchers and anyone working on applied AI, control or energy.</p>
+    <p><a class="mail" href="mailto:benaissa@biofuelai.co.uk">benaissa@biofuelai.co.uk</a></p>
+    <dl class="mails">
+      <div><dt>Academic</dt><dd><a href="mailto:benaissa.dekhici@univ-tlemcen.dz">benaissa.dekhici@univ-tlemcen.dz</a></dd></div>
+      <div><dt>Personal</dt><dd><a href="mailto:b.dekhici.uk@gmail.com">b.dekhici.uk@gmail.com</a></dd></div>
+    </dl>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/benaissa-dekhici">LinkedIn</a>
+      <a href="https://github.com/benmola">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=ELEdK98AAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0000-0002-2660-1029">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Benaissa-Dekhici">ResearchGate</a>
+      <a href="https://x.com/BENMOLA10">X</a>
+      <a href="cv/CV.pdf">CV</a>
+    </p>
+  </div>
+</footer>
+
+<script src="src/js/am2.js"></script>
+<script src="src/js/digester.js"></script>
+<script src="src/js/site.js"></script>
 </body>
-
 </html>
