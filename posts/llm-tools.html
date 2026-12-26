@@ -10,7 +10,7 @@
 <meta property="og:title" content="Putting a language model inside an engineering tool">
 <meta property="og:description" content="An architecture for using a language model in a technical tool: it reads and writes words, something else computes. With a guide to which size of model each job needs.">
 <meta property="og:url" content="https://benmola.github.io/posts/llm-tools.html">
-<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta property="og:image" content="https://benmola.github.io/media/card-llm-tools.jpg">
 <meta name="theme-color" content="#0f2f2a">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
 <header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
 <main id="main">
 <article class="post">
-<header><div class="wrap"><h1>Putting a language model inside an engineering tool</h1><p class="lead">One diagram, one rule: the model handles the words, and something that cannot improvise handles the numbers.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<header><div class="wrap"><h1>Putting a language model inside an engineering tool</h1><p class="lead">One diagram, one rule: the model handles the words, and something that cannot improvise handles the numbers.</p><p class="by">Benaissa Dekhici, December 2026. Two-minute read.</p></div></header>
 <div class="text">
 <p>A language model is excellent at turning a half-formed sentence into a well-formed request, and at explaining a result afterwards. It is unreliable at arithmetic that somebody will act on. So put it at both ends and nothing in between.</p>
 </div>
@@ -64,7 +64,8 @@ Return JSON only:
 <p>I built a prototype of exactly this: a small model served locally, a simulator behind an HTTP service, and a front end showing the proposal, the reasoning and a manual override. I did also check the shortcut of asking the model for the answer directly. Over ten questions with known answers it got the direction right every time and the number wrong by about half, and the same question twice gave 16 and then 50. That is the entire argument for the diagram above.</p>
 <div class="takeaway"><p>Let the model handle the words. Give the numbers to something that cannot improvise.</p></div>
 <div class="source"><p>The prototype combines a locally served model, a FastAPI simulation service and a Streamlit front end. The repository is private at the moment.</p>
-<p class="next">Next: <a href="optimisation.html">What a solver actually does</a></p></div>
+</div>
+<nav class="more" aria-label="More explainers"><h2>Read next</h2><a href="digital-bioenergy.html">Bioenergy’s digital tools, and the gap to the plant</a><a href="openad-lib.html">OpenAD-lib, from feedstock to control</a></nav>
 </div>
 </article>
 </main>

@@ -10,7 +10,7 @@
 <meta property="og:title" content="Beat the algorithm">
 <meta property="og:description" content="Watch Bayesian optimisation choose its next experiment, then play against it. Gaussian processes, acquisition functions and why it beats a grid, mostly in pictures.">
 <meta property="og:url" content="https://benmola.github.io/posts/bayesian-optimisation.html">
-<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta property="og:image" content="https://benmola.github.io/media/bo.jpg">
 <meta name="theme-color" content="#0f2f2a">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,11 +25,11 @@
 <header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
 <main id="main">
 <article class="post">
-<header><div class="wrap"><h1>Beat the algorithm</h1><p class="lead">Twelve experiments to find the best setting. Watch the method decide where to spend them, then try to beat it.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<header><div class="wrap"><h1>Beat the algorithm</h1><p class="lead">Twelve experiments to find the best setting. Watch the method decide where to spend them, then try to beat it.</p><p class="by">Benaissa Dekhici, December 2026. Two-minute read.</p></div></header>
 <div class="text">
 <p>Some questions are expensive to ask: a laboratory trial, a flow simulation, a training run. You cannot try everything, so each experiment has to earn its place.</p>
 </div>
-<figure class="film"><video src="../media/bo.mp4" poster="../media/bo.jpg" muted loop playsinline controls preload="none" aria-label="A Gaussian process updating as experiments are added, with the expected improvement below"></video><figcaption>After each result the method redraws what it believes and how sure it is, then scores every untried setting by how much better than the current best it might be. The highest score is the next experiment. Notice it does not always go where the best guess is highest.</figcaption></figure>
+<figure class="film"><video src="../media/bo.mp4" poster="../media/bo.webp" muted loop playsinline controls preload="none" aria-label="A Gaussian process updating as experiments are added, with the expected improvement below"></video><figcaption>After each result the method redraws what it believes and how sure it is, then scores every untried setting by how much better than the current best it might be. The highest score is the next experiment. Notice it does not always go where the best guess is highest.</figcaption></figure>
 <div class="text">
 <p>Two forces pull against each other. <b>Exploit:</b> look near the best result so far. <b>Explore:</b> look where the band is widest, because that is where a surprise is still possible. The score combines them in one number.</p>
 </div>
@@ -73,7 +73,8 @@
 </details>
 <div class="source"><p>I worked through this material at the <a href="https://www.imperial.ac.uk/a-z-research/process-systems-engineering/courses-and-seminars/summer-school/">Sargent Centre summer school on Bayesian optimisation</a> at Imperial College London, September 2024.</p>
 <p>It sits inside the wider picture in <a href="optimisation.html">what a solver actually does</a>, as the method to reach for when there are no useful derivatives at all.</p>
-<p class="next">Next: <a href="gaussian-process.html">What a Gaussian process knows, and doesn’t</a></p></div>
+</div>
+<nav class="more" aria-label="More explainers"><h2>Read next</h2><a href="optimisation.html">What a solver actually does</a><a href="gaussian-process.html">What a Gaussian process knows, and doesn’t</a></nav>
 </div>
 </article>
 </main>

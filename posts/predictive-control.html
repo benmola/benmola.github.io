@@ -10,7 +10,7 @@
 <meta property="og:title" content="Turning a control problem into a solver's problem">
 <meta property="og:description" content="How an optimal control problem becomes a finite nonlinear programme: single shooting, multiple shooting and collocation, the terminal cost, and why the sparsity pattern decides the speed.">
 <meta property="og:url" content="https://benmola.github.io/posts/predictive-control.html">
-<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta property="og:image" content="https://benmola.github.io/media/receding.jpg">
 <meta name="theme-color" content="#0f2f2a">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
 <header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
 <main id="main">
 <article class="post">
-<header><div class="wrap"><h1>Turning a control problem into a solver's problem</h1><p class="lead">Predictive control is optimisation in a loop. The interesting part is how a problem in continuous time becomes something a solver can actually hold.</p><p class="by">Benaissa Dekhici, December 2026. Ten-minute read.</p></div></header>
+<header><div class="wrap"><h1>Turning a control problem into a solver's problem</h1><p class="lead">Predictive control is optimisation in a loop. The interesting part is how a problem in continuous time becomes something a solver can actually hold.</p><p class="by">Benaissa Dekhici, December 2026. Four-minute read.</p></div></header>
 <div class="text">
 <p>Model predictive control is easy to state. At each instant, solve an optimal control problem starting from where you are, apply the first move, throw the rest away, and solve again a moment later.</p>
 <div class="eq-row">minimise ∫ ℓ(x, u) dt + E(x(T))&nbsp;&nbsp; subject to&nbsp;&nbsp; ẋ = f(x, u),&nbsp; x(0) = x̄,&nbsp; u ∈ U</div>
@@ -33,7 +33,7 @@
 <p>The plant below is the Van der Pol oscillator, the usual test case. Its origin is unstable and it has an attracting limit cycle, so doing nothing is not an option.</p>
 <div class="eq-row">ẋ₁ = x₂,&nbsp;&nbsp; ẋ₂ = μ(1 − x₁²) x₂ − x₁ + u,&nbsp;&nbsp; |u| ≤ 1</div>
 </div>
-<figure class="film"><video src="../media/receding.mp4" poster="../media/receding.jpg" muted loop playsinline controls preload="none" aria-label="The receding horizon: a plan made, one move applied, and the plan remade"></video><figcaption>The shaded window is the horizon. At each instant the controller solves the whole problem inside it, applies only the first input, and throws the rest away. The plan it keeps discarding is what makes it able to respect constraints and still react to what actually happened.</figcaption></figure>
+<figure class="film"><video src="../media/receding.mp4" poster="../media/receding.webp" muted loop playsinline controls preload="none" aria-label="The receding horizon: a plan made, one move applied, and the plan remade"></video><figcaption>The shaded window is the horizon. At each instant the controller solves the whole problem inside it, applies only the first input, and throws the rest away. The plan it keeps discarding is what makes it able to respect constraints and still react to what actually happened.</figcaption></figure>
 <section class="demo" aria-labelledby="dh">
 <h2 id="dh">Two things that decide everything</h2>
 <div class="tabs" role="tablist" aria-label="Predictive control"><button role="tab" id="t-a" aria-controls="p-a">The horizon and the terminal cost</button><button role="tab" id="t-b" aria-controls="p-b">Becoming a solver problem</button></div>
@@ -87,7 +87,8 @@
 </details>
 <div class="source"><p><b>Background:</b> J. B. Rawlings, D. Q. Mayne and M. M. Diehl, <i>Model Predictive Control: Theory, Computation and Design</i>. For the transcription, M. Diehl's work on direct multiple shooting and the real-time iteration.</p>
 <p><b>Where I have used it:</b> my <a href="https://doi.org/10.13140/RG.2.2.27352.26883">PhD thesis</a>, <a href="https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf">Koopman predictive control of a bioreactor</a> (2023), the controller in <a href="https://github.com/benmola/OpenAD-lib">OpenAD-lib</a>, and heating control in the Innovate UK D-Xpert project.</p>
-<p class="next">Next: <a href="optimisation.html">What a solver actually does</a></p></div>
+</div>
+<nav class="more" aria-label="More explainers"><h2>Read next</h2><a href="optimisation.html">What a solver actually does</a><a href="koopman-chemostat.html">The Koopman view of a bioreactor</a></nav>
 </div>
 </article>
 </main>

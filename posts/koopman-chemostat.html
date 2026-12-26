@@ -26,7 +26,7 @@
 <header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
 <main id="main">
 <article class="post">
-<header><div class="wrap"><h1>The Koopman view of a bioreactor</h1><p class="lead">A chemostat is nonlinear, yet part of it is exactly linear. Finding that part explains its geometry, and gives a model you can forecast and control with.</p><p class="by">Benaissa Dekhici, December 2026. Fifteen-minute read, for researchers.</p></div></header>
+<header><div class="wrap"><h1>The Koopman view of a bioreactor</h1><p class="lead">A chemostat is nonlinear, yet part of it is exactly linear. Finding that part explains its geometry, and gives a model you can forecast and control with.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read, for researchers.</p></div></header>
 <div class="text">
 <p>The chemostat is the simplest serious bioreactor: one substrate S, one population of microbes X, and a dilution rate D that feeds and flushes the vessel.</p>
 <div class="eq-row">Ṡ = D (S<sub>in</sub> − S) − μ(S) X<br>Ẋ = (μ(S) − D) X</div>
@@ -39,12 +39,12 @@
 <p>The second eigenvalue comes from linearising at the equilibrium (S*, X*), and here the kinetics do matter:</p>
 <div class="eq-row">λ<sub>1</sub> = −D,&nbsp;&nbsp; λ<sub>2</sub> = −μ′(S*) X*</div>
 </div>
-<figure class="film"><video src="../media/manifold.mp4" poster="../media/manifold.jpg" muted loop playsinline controls preload="none" aria-label="Nine hundred starting points moving through the state space at two feed rates"></video><figcaption>Nine hundred starting points, two feed rates. On the left λ₂ is the slower rate, so points drop onto S + X = Sᵢₙ and creep along it. On the right −D is slower, and the slow path is a different, steep curve.</figcaption></figure>
+<figure class="film"><video src="../media/manifold.mp4" poster="../media/manifold.webp" muted loop playsinline controls preload="none" aria-label="Nine hundred starting points moving through the state space at two feed rates"></video><figcaption>Nine hundred starting points, two feed rates. On the left λ₂ is the slower rate, so points drop onto S + X = Sᵢₙ and creep along it. On the right −D is slower, and the slow path is a different, steep curve.</figcaption></figure>
 <div class="text">
 <p>So the line S + X = Sᵢₙ is always invariant, but it is the <i>slow</i> manifold only at high feed rates. With the parameters used here the two rates cross near D = 0.39. Below that, a model reduced to the line would throw away the slow part and keep the fast one.</p>
 <p>The second eigenfunction has no such simple formula, but it can be computed. On its surface, every curved trajectory decays along a straight line on a log scale.</p>
 </div>
-<figure class="film"><video src="../media/lift.mp4" poster="../media/lift.jpg" muted loop playsinline controls preload="none" aria-label="Trajectories of the chemostat lifted onto the surface of the second Koopman eigenfunction"></video><figcaption>The eigenfunction ψ₂ at D = 0.45, computed by following each starting point forward in time. Dotted: the paths in the state space. Solid: the same paths lifted onto ψ₂. Right: all of them decay at λ₂ = −0.1375 per day.</figcaption></figure>
+<figure class="film"><video src="../media/lift.mp4" poster="../media/lift.webp" muted loop playsinline controls preload="none" aria-label="Trajectories of the chemostat lifted onto the surface of the second Koopman eigenfunction"></video><figcaption>The eigenfunction ψ₂ at D = 0.45, computed by following each starting point forward in time. Dotted: the paths in the state space. Solid: the same paths lifted onto ψ₂. Right: all of them decay at λ₂ = −0.1375 per day.</figcaption></figure>
 <section class="demo" aria-labelledby="dh">
 <h2 id="dh">Work with it</h2>
 <div class="tabs" role="tablist" aria-label="Koopman demonstrations"><button role="tab" id="t-m" aria-controls="p-m">Manifold</button><button role="tab" id="t-f" aria-controls="p-f">Forecast</button><button role="tab" id="t-c" aria-controls="p-c">Control</button><button role="tab" id="t-d" aria-controls="p-d">Digester</button></div>
@@ -83,7 +83,7 @@
 <p>In the <a href="https://doi.org/10.1109/ICCAD52417.2021.9638749">2021 paper</a> the lift uses S, X and radial basis functions. In the <a href="https://scientificbulletin.upb.ro/static/pdfs/rezec0_330715.pdf">2023 paper</a> biomass is not measured, so the lift uses S now, S one step ago and the last input, with 60 basis functions. That model’s average forecast error was 11.7% over 30 days and 100 starting points, starting off the invariant line. Local linearisation failed completely on the same test.</p>
 <p>For control, the gain is practical. The model is linear, so predictive control becomes a convex quadratic problem, whose size depends on the horizon and not on the number of lifted states. A nonlinear plant gets a linear controller’s speed.</p>
 </div>
-<figure class="film"><video src="../media/control.mp4" poster="../media/control.jpg" muted loop playsinline controls preload="none" aria-label="Koopman predictive control of substrate through three targets"></video><figcaption>The controller moves the reactor through three targets while keeping the feed inside its limits. The short blue line is what the linear model expects over the next day.</figcaption></figure>
+<figure class="film"><video src="../media/control.mp4" poster="../media/control.webp" muted loop playsinline controls preload="none" aria-label="Koopman predictive control of substrate through three targets"></video><figcaption>The controller moves the reactor through three targets while keeping the feed inside its limits. The short blue line is what the linear model expects over the next day.</figcaption></figure>
 <div class="text">
 <h2>What it does not solve</h2>
 <ul>
@@ -122,7 +122,8 @@
 }</pre><div class="tools-row"><button data-copy="bib">Copy BibTeX</button></div>
 <p><b>Code:</b> <a href="https://github.com/benmola/Forecast-of-chemostat-dynamics-using-data-driven-approach">forecasting in MATLAB</a>. <b>Thesis:</b> <a href="https://doi.org/10.13140/RG.2.2.27352.26883">Data-driven modeling, order reduction and control of anaerobic digestion processes</a>.</p>
 <p><b>Background:</b> M. Korda and I. Mezić, <a href="https://doi.org/10.1016/j.automatica.2018.03.046">Linear predictors for nonlinear dynamical systems: Koopman operator meets model predictive control</a>, Automatica, 2018.</p>
-<p class="next">Next: <a href="dmdc-am2.html">Teaching a linear model to feed a digester</a></p></div>
+</div>
+<nav class="more" aria-label="More explainers"><h2>Read next</h2><a href="dmdc-am2.html">Teaching a linear model to feed a digester</a><a href="predictive-control.html">Turning a control problem into a solver’s problem</a></nav>
 </div>
 </article>
 </main>

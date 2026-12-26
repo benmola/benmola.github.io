@@ -22,7 +22,8 @@ data/post-openad.json    OpenAD-lib results for the library tour
 data/post-llm.json       Language-model test results for the LLM post
 src/js/numeric.js        Linear algebra and descent methods used by the theory posts
 src/js/kkt.js, ocp.js    The constrained problem and the optimal control problem behind them
-media/                   Videos and their poster images
+media/                   Videos, their .webp posters, and the .jpg social cards
+404.html                 Shown for any address that does not exist
 sitemap.xml              Add new posts here
 pages/                   Redirects from the old page addresses
 scripts/update_data.py   Fetches publications, news and repository details

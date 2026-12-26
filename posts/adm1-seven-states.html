@@ -10,7 +10,7 @@
 <meta property="og:title" content="From 35 equations to 7">
 <meta property="og:description" content="Shrink the standard anaerobic digestion model with a slider, and see when it breaks. An interactive guide to dynamic mode decomposition.">
 <meta property="og:url" content="https://benmola.github.io/posts/adm1-seven-states.html">
-<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta property="og:image" content="https://benmola.github.io/media/card-adm1-seven-states.jpg">
 <meta name="theme-color" content="#0f2f2a">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
 <header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
 <main id="main">
 <article class="post">
-<header><div class="wrap"><h1>From 35 equations to 7</h1><p class="lead">The standard digestion model tracks 35 quantities. See how few you really need, and what happens when you use too many.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
+<header><div class="wrap"><h1>From 35 equations to 7</h1><p class="lead">The standard digestion model tracks 35 quantities. See how few you really need, and what happens when you use too many.</p><p class="by">Benaissa Dekhici, December 2026. Three-minute read.</p></div></header>
 <div class="text">
 <p>The standard model of anaerobic digestion, ADM1, follows 35 quantities at once: sugars, acids, gases, dissolved ions and seven groups of microbes. That detail is its strength, and it is also why it is hard to use inside a controller, which must run the model again and again in real time.</p>
 <p>But those 35 quantities do not move independently. When acetate rises, its ion rises with it and the microbes that eat it follow. If most of the movement is shared, a much smaller model might do.</p>
@@ -64,7 +64,8 @@
 </details>
 <div class="source"><p><b>Paper:</b> B. Dekhici, B. Benyahia and B. Cherki, <a href="https://hal.science/hal-02928872">Model order reduction using Dynamic Mode Decomposition: Application to the Anaerobic Digestion Model N.1 (ADM1)</a>, 2020.</p>
 <p><b>Data and code:</b> the original simulation and MATLAB code are <a href="https://github.com/benmola/Order-Reduction-of-ADM1-model-using-DMD-method-">on GitHub</a>. The demo repeats the method for 1 to 20 states.</p>
-<p class="next">Next: <a href="gaussian-process.html">What a Gaussian process knows, and doesn’t</a></p></div>
+</div>
+<nav class="more" aria-label="More explainers"><h2>Read next</h2><a href="dmdc-am2.html">Teaching a linear model to feed a digester</a><a href="koopman-chemostat.html">The Koopman view of a bioreactor</a></nav>
 </div>
 </article>
 </main>

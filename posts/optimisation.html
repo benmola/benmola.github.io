@@ -10,7 +10,7 @@
 <meta property="og:title" content="What a solver actually does">
 <meta property="og:description" content="Descent directions, the KKT conditions and the interior point method, worked interactively. The mathematics behind IPOPT, CasADi and Pyomo, for engineers who use them.">
 <meta property="og:url" content="https://benmola.github.io/posts/optimisation.html">
-<meta property="og:image" content="https://benmola.github.io/images/social-card.png">
+<meta property="og:image" content="https://benmola.github.io/media/descent.jpg">
 <meta name="theme-color" content="#0f2f2a">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,14 +25,14 @@
 <header class="top"><nav class="wrap" aria-label="Main"><a class="brand" href="../index.html">Benaissa Dekhici</a><a class="back" href="../index.html#explainers">All explainers</a></nav></header>
 <main id="main">
 <article class="post">
-<header><div class="wrap"><h1>What a solver actually does</h1><p class="lead">Every solver I use rests on the same handful of ideas. Here they are, running in the page rather than described.</p><p class="by">Benaissa Dekhici, December 2026. Ten-minute read.</p></div></header>
+<header><div class="wrap"><h1>What a solver actually does</h1><p class="lead">Every solver I use rests on the same handful of ideas. Here they are, running in the page rather than described.</p><p class="by">Benaissa Dekhici, December 2026. Five-minute read.</p></div></header>
 <div class="text">
 <p>Most engineering optimisation is written in a modelling language, handed to a solver, and judged by whether it says <i>optimal solution found</i>. That is usually enough. It stops being enough the moment the solver is slow, declares the problem infeasible, or returns something that is clearly not the best answer.</p>
 <p>Almost everything worth knowing sits in one line:</p>
 <div class="eq-row">minimise f(x)&nbsp;&nbsp; subject to&nbsp;&nbsp; g(x) ≤ 0,&nbsp; h(x) = 0</div>
 <p>What follows is the machinery underneath, each piece computed live.</p>
 </div>
-<figure class="film"><video src="../media/descent.mp4" poster="../media/descent.jpg" muted loop playsinline controls preload="none" aria-label="Three optimisation methods descending Rosenbrock’s valley"></video><figcaption>The same valley, the same line search, three ways of choosing a direction. Newton finishes in 21 steps and BFGS in 34; steepest descent is still going at 4000, because the negative gradient points across the valley rather than along it.</figcaption></figure>
+<figure class="film"><video src="../media/descent.mp4" poster="../media/descent.webp" muted loop playsinline controls preload="none" aria-label="Three optimisation methods descending Rosenbrock’s valley"></video><figcaption>The same valley, the same line search, three ways of choosing a direction. Newton finishes in 21 steps and BFGS in 34; steepest descent is still going at 4000, because the negative gradient points across the valley rather than along it.</figcaption></figure>
 <section class="demo" aria-labelledby="dh">
 <h2 id="dh">Three mechanisms</h2>
 <div class="tabs" role="tablist" aria-label="Optimisation mechanisms"><button role="tab" id="t-a" aria-controls="p-a">Finding a direction</button><button role="tab" id="t-b" aria-controls="p-b">Meeting a constraint</button><button role="tab" id="t-c" aria-controls="p-c">Staying inside</button></div>
@@ -56,7 +56,7 @@
 <svg id="barrier" role="img" aria-label="The central path approaching the solution as the barrier is weakened"></svg>
 <p>As μ falls the path bends towards the corner and the gap closes. This is what IPOPT is doing: a sequence of Newton steps on a smoothed problem, with μ driven towards zero. It is also why interior point methods dislike being started on the boundary, and why a good starting point is a strictly feasible one.</p></div>
 </section>
-<figure class="film"><video src="../media/barrier.mp4" poster="../media/barrier.jpg" muted loop playsinline controls preload="none" aria-label="The interior point central path as the barrier parameter is reduced"></video><figcaption>An interior point method never touches the edge. It adds a barrier that is infinite at the boundary, solves that, then weakens the barrier and repeats. The orange dot is the solution of each barrier problem, and the dotted line is the central path it traces towards the corner.</figcaption></figure>
+<figure class="film"><video src="../media/barrier.mp4" poster="../media/barrier.webp" muted loop playsinline controls preload="none" aria-label="The interior point central path as the barrier parameter is reduced"></video><figcaption>An interior point method never touches the edge. It adds a barrier that is infinite at the boundary, solves that, then weakens the barrier and repeats. The orange dot is the solution of each barrier problem, and the dotted line is the central path it traces towards the corner.</figcaption></figure>
 <div class="text">
 <h2>Convexity is the real dividing line</h2>
 <p>Engineers tend to sort problems into linear and nonlinear. Solvers sort them into convex and not. In a convex problem any local minimum is the global one, and a solver can prove it. Outside that class, <i>optimal</i> means <i>no better point nearby</i>, and nothing more.</p>
@@ -93,7 +93,8 @@
 <p>Newton's direction solves ∇²f(x) p = −∇f(x). BFGS keeps an approximation of the inverse Hessian and updates it from the change in gradient after each step. Both use the same backtracking line search here, with the Armijo condition.</p>
 </details>
 <div class="source"><p><b>Where I have used this:</b> nonlinear programmes for <a href="https://doi.org/10.69997/sct.198589">self-sufficient biomethane systems</a> (with Meshkat Dolat and Michael Short, 2026), parameter estimation in my <a href="https://doi.org/10.13140/RG.2.2.27352.26883">PhD thesis</a>, and predictive control in <a href="https://github.com/benmola/OpenAD-lib">OpenAD-lib</a>.</p>
-<p class="next">Next: <a href="predictive-control.html">Turning a control problem into a solver's problem</a></p></div>
+</div>
+<nav class="more" aria-label="More explainers"><h2>Read next</h2><a href="bayesian-optimisation.html">Beat the algorithm</a><a href="predictive-control.html">Turning a control problem into a solver’s problem</a></nav>
 </div>
 </article>
 </main>
